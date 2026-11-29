@@ -1,179 +1,246 @@
-# Revisão de literatura e contextualização (rascunho atualizado)
+# Revisão de literatura e contextualização
 
-Rascunho para o Milestone 1, atualizado após consulta dos textos integrais de
-Caiado e Marques (metodologia e conclusões) e Laghmich et al., e da introdução
-e discussão/conclusões de Roberts et al. As sínteses abaixo distinguem os
-resultados dos artigos das inferências para este projeto.
+Esta revisão sintetiza seis trabalhos que cobrem previsão de ocorrência,
+suscetibilidade espacial, validação com dados estruturados, métricas para
+classes raras e meteorologia de perigo de incêndio. A comparação distingue
+previsão temporal de ocorrência, mapeamento de suscetibilidade e previsão da
+área ardida: são problemas relacionados, mas não equivalentes. A pesquisa é
+uma revisão narrativa focada, não uma revisão sistemática exaustiva; por isso,
+as lacunas identificadas abaixo são apresentadas como motivação do projeto e
+não como prova de que não existam estudos anteriores.
 
-## 1. Contexto do problema
+## 1. Contexto e âmbito
 
-Os incêndios rurais são um problema recorrente em Portugal, e a literatura
-aplica aprendizagem automática a vários problemas distintos: ocorrência,
-suscetibilidade, área ardida e propagação. Uma revisão abrangente identificou
-cerca de 300 trabalhos de aprendizagem automática em ciência dos incêndios até
-ao fim de 2019, onde os métodos mais usados incluem as florestas aleatórias
-(Jain et al., 2020). Este projeto situa-se no domínio "ocorrência e risco" e
-acrescenta a previsão da dimensão do incêndio (Tarefas 2 e 3).
+A aprendizagem automática em ciência do fogo cobre problemas diversos:
+caracterização de combustíveis, deteção e cartografia, meteorologia, ocorrência
+e suscetibilidade, comportamento e efeitos do fogo, e apoio à gestão. Jain et
+al. (2020) identificam 300 publicações relevantes até ao final de 2019 e
+classificam 127 na área abrangente de ocorrência, suscetibilidade e risco. A
+revisão salienta que uma parte considerável da literatura descreve ou mapeia
+padrões históricos; são menos comuns os estudos que fazem previsão genuína ou
+apoiam decisões operacionais. Esta distinção é central aqui: estimar onde o
+fogo ocorreu no passado não equivale a prever incêndios em datas ou locais não
+observados.
 
-## 2. Trabalhos considerados
+## 2. Estudos selecionados
 
-| Referência | O que faz | Relevância para este projeto | Leitura |
-|---|---|---|---|
-| Caiado e Marques (2025) | Prevê ocorrência diária em Lisboa, Porto, Setúbal e Viseu (2001–2023), por três classes que o artigo chama *settlements*, matos e agricultura; usa ICNF, meteorologia do IPMA, regressão logística, Random Forest, XGBoost e SMOTE | Comparação mais próxima da Tarefa 1; alerta para validação aleatória e para verificar o significado da classe *settlements* | Metodologia e conclusões |
-| Laghmich et al. (2026) | Mapeia suscetibilidade à escala nacional com amostras pontuais MODIS, variáveis ambientais estáticas/agregadas e quatro modelos; reporta validação cruzada espacial de 78 blocos | Exemplo português de validação espacial, mas não de previsão diária nem de generalização temporal | Artigo integral |
-| Roberts et al. (2017) | Síntese, simulações e estudos de caso sobre validação com dependência temporal, espacial, hierárquica ou filogenética | Fundamenta a escolha dos protocolos e as cautelas sobre escala dos blocos e extrapolação | Introdução e discussão/conclusões |
-| Saito e Rehmsmeier (2015) | Mostra que as curvas de precisão e *recall* são mais informativas do que as ROC em dados muito desbalanceados | Justifica a PR-AUC como métrica principal | Resumo |
-| Vitolo et al. (2020) | Descreve o conjunto GEFF-ERA5 de índices de perigo de incêndio (sistema canadiano) com reanálise ERA5 | Fonte da meteorologia (CEMS); explica que os índices medem condições de propagação, não a ignição | Resumo e descrição do dataset |
-| Jain et al. (2020) | Revisão de aprendizagem automática em ciência e gestão de incêndios | Enquadramento geral e vocabulário | Resumo |
+| Referência | Problema e desenho | Relevância e cautela |
+|---|---|---|
+| Caiado e Marques (2025) | Classificação diária de ocorrências em quatro distritos portugueses, usando registos do ICNF, meteorologia do IPMA e três classes de uso/área | Referência próxima da Tarefa 1; a avaliação aleatória não demonstra generalização a anos ou regiões não vistos |
+| Laghmich et al. (2026) | Mapeamento nacional de suscetibilidade com amostras MODIS equilibradas, preditores ambientais e validação espacial reportada em 78 blocos | Mostra uma aplicação espacial portuguesa, mas não previsão diária; o desenho e a prevalência amostrada limitam a comparação direta |
+| Roberts et al. (2017) | Revisão, simulações e casos ecológicos sobre validação cruzada com dependência espacial, temporal, hierárquica ou filogenética | Fundamenta protocolos alinhados com o destino da previsão e a análise dos riscos de extrapolação |
+| Saito e Rehmsmeier (2015) | Comparação de ROC, PR, ROC concentrada e curvas de custo, com simulações, revisão de estudos e reanálise | Fundamenta a leitura de métricas PR sob desbalanceamento; não é um estudo de incêndios |
+| Vitolo et al. (2020) | Descrição do produto GEFF-ERA5, com índices do sistema canadiano calculados a partir da reanálise ERA5 | Explica o significado e as limitações dos índices de perigo usados como contexto meteorológico |
+| Jain et al. (2020) | Revisão de âmbito (*scoping review*) de aplicações de aprendizagem automática em ciência e gestão do fogo | Contextualiza a diversidade dos problemas e inclui trabalhos portugueses anteriores sobre área ardida |
 
-## 3. Síntese dos três artigos prioritários
+## 3. Síntese crítica
 
-**Aprendizagem automática para ocorrência de incêndios em Portugal.**
-Caiado e Marques (2025) usam registos ICNF de 2001–2023 em quatro distritos e
-agregam a ocorrência por dia e por classe de área/uso, combinando-os com
-temperatura, precipitação e humidade do IPMA. As variáveis de ano e mês são
-codificadas *one-hot*. Comparam regressão logística, Random Forest e XGBoost;
-avaliam exatidão, precisão, *recall*, F1 e ROC-AUC. Experimentam divisões
-treino/teste 60:40, 70:30 e 80:20, escolhem 70:30 e dizem estratificar para
-preservar a distribuição das classes. A metodologia menciona validação cruzada
-para afinação; a avaliação relatada continua a ser uma divisão aleatória, sem
-teste temporal ou por região não vista. O SMOTE é aplicado ao treino e tende a
-aumentar o *recall* de classes minoritárias à custa da precisão.
+### Ocorrência diária em Portugal
 
-Os autores encontram F1 acima de 0,93 para matos; *settlements* é a classe mais
-difícil, e agricultura tem desempenho intermédio. XGBoost é destacado nas
-conclusões, mas os quadros mostram que o melhor modelo depende da classe, da
-métrica e da divisão. O artigo não reporta PR-AUC. Para este projeto, é
-referência direta para a Tarefa 1 e para comparação de modelos, mas não prova
+Caiado e Marques (2025) estudam registos do ICNF de 2001–2023 em Lisboa,
+Porto, Setúbal e Viseu, agregados por dia e por classe de área/uso, e juntam
+variáveis meteorológicas do IPMA. Comparam regressão logística, Random Forest
+e XGBoost e reportam precisão, *recall*, F1 e ROC-AUC, mas não Average
+Precision. A metodologia menciona validação cruzada para afinação, mas a
+avaliação final descrita é uma divisão aleatória estratificada,
+não um teste em anos futuros ou em distritos inteiramente excluídos. O SMOTE
+é aplicado ao treino, pelo que os resultados devem ser lidos como comparação
+dentro daquele desenho, não como evidência de desempenho operacional fora da
+amostra.
+
+O artigo apresenta F1 acima de 0,93 para matos e destaca XGBoost nas
+conclusões, embora os quadros mostrem que o melhor modelo depende da classe,
+da métrica e da divisão. É uma referência direta para a Tarefa 1, mas não prova
 generalização a anos futuros ou a outros concelhos.
 
-**Cuidado com a categoria *settlements*.** O artigo usa esse termo como se
-representasse ignições em povoações/WUI, mas os registos ICNF distinguem
-`AreaPov_ha` como área ardida em **povoamentos florestais**, não em
-povoamentos/assentamentos urbanos. O texto não torna suficientemente clara a
-correspondência entre a categoria e a coluna original. Não se deve repetir a
-interpretação urbana sem confirmar a definição dos dados usados pelos autores.
+Há uma cautela terminológica importante. O artigo designa uma classe como
+*settlements*, mas a variável ICNF `AreaPov_ha` refere-se à área ardida em
+povoamentos florestais, não a povoações habitadas. A correspondência exata
+entre a classe traduzida no artigo e a variável original não fica
+suficientemente clara para sustentar uma interpretação urbana ou de ignições
+na interface urbano-florestal. Por isso, a classe não deve ser descrita como
+incêndio em povoações sem confirmação da definição usada pelos autores.
 
-**Suscetibilidade espacial em Portugal.** Laghmich et al. (2026) não prevêem o
-incêndio de amanhã: estimam onde a presença histórica de fogo é mais provável.
-Usam 1 000 pontos positivos de deteção ativa MODIS (2015–2024) e 1 000 pontos
-sem deteção, escolhidos para obter uma amostra equilibrada. Os seis preditores
-são NDVI médio, uso/cobertura do solo, declive, temperatura da superfície,
-vento e distância a povoações; são estáticos ou agregados no período. Comparam
-Random Forest, CART, Gradient Boosting e XGBoost, com afinação por grelha e
-validação cruzada espacial descrita como 78 blocos. Reportam para XGBoost
-exatidão de 90,03%, precisão de 86,17%, *recall* de 87,10%, F1 de 85,12% e
-AUC de 0,951.
+### Suscetibilidade espacial em Portugal
 
-É uma referência relevante para justificar avaliação espacial em Portugal, mas
-os resultados não são comparáveis diretamente com as tarefas deste projeto: a
-amostra 1:1 foi construída por amostragem, não tem a prevalência real de
-concelho-dia, e os autores mapeiam suscetibilidade a partir de variáveis
-estáticas/agregadas, não fazem previsão temporal. A validação de blocos não
-substitui um teste em anos futuros. O artigo não explicita com detalhe
-suficiente a geometria/distância dos 78 blocos para reproduzir exatamente a
-partição apenas a partir do texto. As previsões pontuais são ainda interpoladas
-por *simple kriging* para produzir mapas de 1 km.
+Laghmich et al. (2026) estimam suscetibilidade espacial, não a probabilidade
+de ocorrer um incêndio num dia futuro. O estudo usa 1 000 pontos positivos de
+deteção ativa MODIS de 2015–2024 e 1 000 pontos negativos amostrados onde não
+foi detetado fogo no período. Os preditores incluem NDVI, uso/cobertura do
+solo, declive, temperatura da superfície, vento e distância a povoações; são
+variáveis estáticas ou agregadas, e não uma série de condições diárias. Os
+autores comparam Random Forest, CART, Gradient Boosting e XGBoost e reportam
+validação cruzada espacial em 78 blocos. Para XGBoost, reportam exatidão de
+90,03%, precisão de 86,17%, *recall* de 87,10%, F1 de 85,12% e AUC de 0,951.
 
-Os próprios autores assinalam viés de amostragem e sub-registo, resolução
-espacial variável e ausência de variáveis temporais sazonais. Há também uma
-inconsistência interna nos valores de área ardida de janeiro a agosto de 2025:
-o artigo apresenta 25 429,5 ha numa passagem e 254 295 ha noutra; não reutilizar
-esse valor sem confirmação independente.
+Esses valores pertencem a uma amostra construída com prevalência de 50%, não
+à prevalência natural de concelhos-dias. Não devem ser interpretados como
+precisão operacional ou probabilidades calibradas para o território. Embora o
+artigo descreva os 78 blocos como validação espacial, não apresenta informação
+suficiente sobre a geometria e separação dos blocos para reproduzir a partição
+ou avaliar independentemente a distância entre treino e teste. O artigo também
+interpola previsões pontuais por *simple kriging* para produzir mapas; essa
+etapa cartográfica não transforma a tarefa numa previsão temporal.
 
-**Validação com estrutura espaciotemporal.** Roberts et al. (2017) explicam
-duas fontes de otimismo na validação aleatória: observações de treino e teste
-podem continuar dependentes, e preditores correlacionados com espaço/tempo
-podem fazer o modelo aprender essa estrutura. O problema pode persistir mesmo
-quando os resíduos parecem pouco autocorrelacionados ou o modelo inclui uma
-estrutura de correlação. Para previsões em novos períodos ou regiões, a
-validação deve bloquear a estrutura relevante; blocos temporais contíguos são
-análogos aos espaciais.
+O próprio artigo reconhece limitações de amostragem/sub-registo e o uso de
+preditores estáticos ou agregados. Contém ainda valores incompatíveis para a
+área ardida em 2025: 25 429,5 ha numa passagem e 254 295 ha noutra, com
+descrições de períodos diferentes. Esse número não deve ser reutilizado sem
+consulta a uma fonte independente, como o ICNF.
 
-Os autores não propõem um único esquema universal. A escala e a organização
-dos blocos devem corresponder ao objetivo de previsão e à dependência observada.
-Blocos podem restringir o espaço de preditores e criar extrapolação, tornando
-as estimativas demasiado pessimistas quando o objetivo é interpolar. Também
-podem deixar folds sem positivos ou negativos em dados raros/desbalanceados.
-Recomendam avaliar a estrutura nos dados brutos, escolher os blocos conforme
-objetivo e escala de autocorrelação, e inspecionar o equilíbrio/prevalência e a
-extrapolação de cada fold.
+### Validação com dependência espacial e temporal
 
-Para a RQ4, isto apoia manter a validação aleatória apenas como referência e
-reportar separadamente os testes temporal, espacial e espaciotemporal. Também
-justifica a análise por macro-regiões e a verificação de vizinhança entre
-distritos: agrupar por distrito, por si só, não garante independência espacial.
+Roberts et al. (2017) mostram que a validação aleatória pode subestimar o erro
+de previsão quando observações de treino e teste permanecem dependentes. Dados
+estruturados também permitem que o modelo explore preditores correlacionados
+com espaço ou tempo que não representam relações causais; esta forma de
+otimismo pode ocorrer mesmo quando os resíduos aparentam pouca autocorrelação
+ou o modelo inclui uma estrutura de correlação. A validação por blocos separa
+observações de forma deliberada e é mais adequada quando o objetivo é prever
+novas regiões, períodos, grupos ou condições.
 
-**Desbalanceamento e métricas.** Saito e Rehmsmeier (2015) sustentam a escolha
-da PR-AUC. A taxa base da Tarefa 2 (0,55%) e a sua variação entre treino e
-teste (0,66% e 0,32%) reforçam que a PR-AUC deve ser lida ao lado da
-prevalência do conjunto de teste.
+O artigo não recomenda um esquema universal. A dimensão e a disposição
+dos blocos devem corresponder à pergunta de previsão e à escala da dependência.
+Bloquear pode restringir a gama de preditores no treino e forçar extrapolação,
+estimando um erro maior do que o relevante para uma tarefa de interpolação;
+também pode produzir *folds* sem casos positivos em dados raros. A escala e a
+organização dos blocos devem ser justificadas pelo objetivo da avaliação e
+pela estrutura observada nos dados.
 
-**Meteorologia.** O conjunto GEFF-ERA5 (Vitolo et al., 2020) fornece os
-índices do sistema canadiano diariamente e desde 1940. Os índices descrevem se
-as condições favorecem a propagação de um fogo, condicionado a existir
-ignição, por isso não substituem informação sobre as causas da ignição.
+Assim, os resultados dos protocolos aleatório, temporal, espacial e
+espaciotemporal respondem a cenários diferentes e devem ser apresentados
+separadamente. A divisão por distrito, por si só, também não garante
+independência entre distritos vizinhos.
 
-## 4. Lacuna que o projeto procura preencher
+### Desbalanceamento e métricas
 
-Os estudos prioritários cobrem partes diferentes do problema: Caiado e Marques
-avaliam ocorrência diária em quatro distritos com divisão aleatória; Laghmich
-et al. fazem validação espacial para um mapa de suscetibilidade, com variáveis
-estáticas/agregadas e uma amostra equilibrada. Nas pesquisas feitas **não
-encontrei** um estudo para Portugal que:
+Saito e Rehmsmeier (2015) comparam curvas ROC,
+precisão-recall (PR), ROC concentrada e curvas de custo através de simulações
+com diferentes prevalências, de uma análise de artigos de bioinformática e de
+uma reanálise de classificadores de miRNA. Nas simulações, uma taxa de falsos
+positivos semelhante pode representar números muito diferentes de falsos
+alarmes quando a classe negativa é dominante. A curva ROC não torna essa
+diferença explícita, enquanto a precisão mostra diretamente a fração de
+previsões positivas que está correta. Os autores mostram também que a linha
+de base da curva PR é a prevalência da classe positiva; por isso, a área sob a
+curva PR de um classificador aleatório também depende da prevalência.
 
-1. avalie previsão de incêndios com protocolos temporal, espacial e
-   espaciotemporal comparados com a divisão aleatória, no mesmo conjunto de
-   dados e em todo o território continental; e
-2. preveja a **dimensão** do incêndio (acima de um limiar) em dois momentos
-   distintos: antes de haver incêndio (Tarefa 2) e no momento do alerta
-   (Tarefa 3).
+Isto apoia usar *Average Precision* (AP), a métrica PR adotada neste projeto,
+como métrica principal para classes raras, e justifica reportá-la junto da
+prevalência de cada teste. Não significa que AP seja independente da
+população, que os valores de testes com prevalências diferentes sejam
+diretamente comparáveis, ou que ROC-AUC deixe de ter utilidade como métrica
+complementar. O estudo não usa dados de incêndios; a sua evidência metodológica
+apoia a escolha da métrica, mas não permite antecipar o desempenho nos dados
+portugueses. Além disso, os autores discutem a área PR e a interpolação
+específica das curvas PR; a AP de `average_precision_score` é a definição
+operacional adotada aqui e não deve ser confundida sem ressalvas com qualquer
+cálculo trapezoidal de área PR. No projeto, a prevalência da Tarefa 2 cai de
+0,664% no treino para 0,315% no teste temporal, reforçando a necessidade dessa
+contextualização.
 
-Esta é uma lacuna de trabalho a confirmar, não uma afirmação de inexistência:
-resulta de pesquisas limitadas e deve ser verificada com uma pesquisa mais
-completa antes de ser apresentada como contribuição original no relatório.
+### Índices meteorológicos e limites do CEMS
 
-## 5. Por verificar ou ler
+Vitolo et al. (2020) descrevem o GEFF-ERA5, que calcula diariamente índices
+do sistema canadiano de perigo meteorológico de incêndio a partir da reanálise
+ERA5. Na versão descrita no artigo, os campos são compostos para representar
+condições próximas do meio-dia local; a grelha determinística tem resolução de
+0,25° (cerca de 28 km), enquanto os produtos de conjunto têm resolução mais
+grosseira. O artigo descreve dados consolidados de 1979–2019 e refere a
+expansão futura para 1950 — não 1940. O período e a versão do artigo não devem
+ser confundidos com a disponibilidade do produto CEMS descarregado para este
+projeto, que tem de ser documentada a partir dos próprios ficheiros e da
+versão atual do catálogo.
 
-- **Saito e Rehmsmeier (2015), Vitolo et al. (2020) e Jain et al. (2020):**
-  confirmar no texto integral as afirmações resumidas a partir do resumo ou da
-  descrição do dataset.
-- **Jain et al. (2020):** as fontes consultadas diferem no número do fascículo
-  (28(3) e 28(4)); o artigo de Caiado e Marques cita 28, 478–505.
-- Trabalho **"Predicting burned areas: a machine learning approach"**
-  (seis distritos, dados 2001–2023, aplicação a seguros): identificar autoria e
-  tipo de publicação antes de citar.
-- **Cortez e Morais (2007)**, citado por Caiado e Marques como trabalho pioneiro
-  em Portugal; não verificado diretamente.
-- **Categorias em Caiado e Marques (2025):** confirmar nos dados/artigo a
-  correspondência exata entre *settlements* e a coluna ICNF. Até essa
-  confirmação, não interpretar a classe como área urbana.
-- **Pesquisas a fazer:** previsão da área ardida ou de "grandes incêndios",
-  previsão de propagação em Portugal, e validação cruzada espacial em risco de
-  incêndio na Europa mediterrânica.
+O FWI e os restantes índices representam condições meteorológicas que afetam
+a humidade dos combustíveis e o comportamento potencial do fogo, condicionadas
+a que ocorra uma ignição; não estimam a probabilidade de ignição. Como o FWI
+não é diretamente observável, Vitolo et al. comparam reanálises e discutem
+incerteza de modelo, em vez de o tratar como uma verdade observada. Para este
+projeto, a sua associação com ocorrências do ICNF é uma verificação de
+coerência/alinhamento, não uma validação independente do FWI nem prova de
+disponibilidade operacional naquele instante.
+
+### Panorama da área e da previsão de dimensão
+
+Jain et al. (2020) organizam a literatura em seis domínios e identificam como
+métodos frequentes Random Forest, MaxEnt, redes neuronais, árvores de decisão,
+SVM e algoritmos genéticos. Os autores destacam questões que também se aplicam
+a este projeto: compatibilidade de escala temporal e espacial entre alvo e
+preditores, representatividade das amostras, viés de seleção, mudanças nos
+procedimentos de registo, interpretabilidade e necessidade de conhecimento do
+domínio. A revisão é um mapeamento do campo, não uma comparação quantitativa
+sistemática dos modelos; os seus números descrevem a literatura pesquisada
+até 2019, não o estado completo da área em 2026.
+
+Jain et al. (2020), na sua revisão, também descrevem trabalhos anteriores de
+previsão da área ardida em Portugal, incluindo o estudo de Cortez e Morais
+(2007) em Montesinho e uma classificação de dimensão do fogo com limiar
+superior a 5 ha por Xie e Peng (2019).
+Assim, não é defensável apresentar a previsão de dimensão do incêndio em
+Portugal, por si só, como novidade. A contribuição potencial do presente
+projeto deve ser formulada de forma mais específica: comparar tarefas,
+protocolos de validação e conjuntos de informação num quadro comum para
+concelhos de Portugal continental, distinguindo a previsão antes do dia do
+incêndio da classificação no momento do alerta.
+
+## 4. Síntese para as perguntas de investigação
+
+- **RQ1–RQ2 (features e informação meteorológica):** Caiado e Marques fornecem
+  um antecedente de previsão diária com meteorologia, enquanto Vitolo et al.
+  explicam o que os índices CEMS representam e o que não representam. A
+  contribuição empírica do projeto é a ablação controlada das famílias de
+  features; a literatura não permite atribuir causalmente ganhos ao FWI.
+- **RQ3 (tarefas e dimensão):** Jain et al. mostram que já existem estudos
+  portugueses sobre área ardida e classes de dimensão. O foco diferenciador
+  deve ser a definição operacional das tarefas e dos instantes de previsão,
+  não a alegação de ser o primeiro estudo de dimensão.
+- **RQ4 (generalização):** Roberts et al. sustentam a comparação explícita
+  entre validação aleatória e bloqueios alinhados com a previsão pretendida.
+  Os resultados por protocolo não são estimativas intercambiáveis de um único
+  desempenho universal.
+
+## 5. Limites desta revisão e da evidência
+
+Esta síntese é focada nos artigos de referência do projeto e não resulta de uma
+pesquisa sistemática com critérios de inclusão/exclusão e cobertura de bases
+de dados documentadas. A lacuna sobre comparação conjunta dos protocolos em
+Portugal deve, portanto, ser apresentada no relatório como motivação sustentada
+pelos estudos analisados, e não como prova de inexistência de trabalhos
+relacionados. As limitações dos próprios dados e experiências do projeto —
+incluindo prevalências distintas, ausência de um teste operacional em novos
+anos, possíveis duplicados e incerteza sobre o instante de disponibilidade do
+CEMS — também devem ser separadas das conclusões dos artigos.
 
 ## Referências
 
 - Caiado, J., & Marques, M. (2025). Predicting wildfire occurrences in Portugal
   using machine learning classification models. *Ecological Informatics, 92*,
   103455. https://doi.org/10.1016/j.ecoinf.2025.103455
+  PDF:
+  https://fenix.iseg.ulisboa.pt/downloadFile/1126033050844638/Paper_EcologicalInformatics_2025.pdf
 - Jain, P., Coogan, S. C. P., Subramanian, S. G., Crowley, M., Taylor, S., &
   Flannigan, M. D. (2020). A review of machine learning applications in wildfire
   science and management. *Environmental Reviews, 28*(4), 478–505.
   https://doi.org/10.1139/er-2020-0019
+  Texto integral (versão de autor): https://arxiv.org/abs/2003.00646
 - Laghmich, M. A., Ariche, M., & Ahayk, B. (2026). Assessing wildfire
   susceptibility in Mediterranean forest ecosystems: a spatial ensemble machine
   learning approach in Portugal. *South-east European Forestry, 17*(1), 26014.
   https://doi.org/10.15177/seefor.26-014
 - Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J.,
-  Guillera-Arroita, G., et al. (2017). Cross-validation strategies for data with
-  temporal, spatial, hierarchical, or phylogenetic structure. *Ecography,
-  40*(8), 913–929. https://doi.org/10.1111/ecog.02881
+  Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J. J., Schröder, B.,
+  Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F.
+  (2017). Cross-validation strategies for data with temporal, spatial,
+  hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929.
+  https://doi.org/10.1111/ecog.02881
 - Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more
   informative than the ROC plot when evaluating binary classifiers on
   imbalanced datasets. *PLOS ONE, 10*(3), e0118432.
   https://doi.org/10.1371/journal.pone.0118432
+  Texto integral: https://pmc.ncbi.nlm.nih.gov/articles/PMC4349800/
 - Vitolo, C., Di Giuseppe, F., Barnard, C., Coughlan, R., San-Miguel-Ayanz, J.,
   Libertá, G., & Krzeminski, B. (2020). ERA5-based global meteorological
   wildfire danger maps. *Scientific Data, 7*, 216.
   https://doi.org/10.1038/s41597-020-0554-z
+  Texto integral: https://pmc.ncbi.nlm.nih.gov/articles/PMC7341852/

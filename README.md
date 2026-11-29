@@ -32,7 +32,9 @@ A área ardida final só é usada para construir o alvo, nunca como feature.
 
 ## Estado atual
 
-**Estado: Milestone 1 concluído; Milestone 2 em curso.**
+**Estado técnico:** construção dos dados e experiências principais concluídas.
+**Entrega final:** faltam o relatório científico e a preparação da apresentação
+e defesa; a revisão de literatura continua parcial.
 
 - [x] Dados de ocorrências do ICNF/SGIF 2001–2025 obtidos e auditados
 - [x] Limpeza dos registos (`src/clean_sgif.py`)
@@ -54,12 +56,14 @@ A área ardida final só é usada para construir o alvo, nunca como feature.
 - [x] E10 — importância por permutação e dependência parcial nos três alvos
 - [x] E3 — ablação meteorológica CEMS (Amin=10 ha), protocolos temporal e
       espacial, três tarefas e dois modelos
-- [ ] Revisão de literatura: rascunho atualizado; três artigos prioritários revistos, leituras secundárias pendentes
+- [x] Saito e Rehmsmeier (2015): texto integral lido e justificação da PR-AUC revista
+- [ ] Revisão de literatura: confirmar Vitolo e Jain no texto integral e completar a pesquisa bibliográfica
+- [ ] Relatório científico final e apresentação/defesa
 
-**Para o Milestone 2:** a série CEMS anual foi obtida e integrada, e a ablação
-retrospetiva com meteorologia foi concluída. A comparação com o ICNF favorece
-o alinhamento pela mesma data de calendário, mas não confirma a hora física
-exata nem a disponibilidade operacional da reanálise.
+**CEMS:** a série anual foi obtida e integrada, e a ablação retrospetiva com
+meteorologia foi concluída. A comparação com o ICNF favorece o alinhamento pela
+mesma data de calendário, mas não confirma a hora física exata nem a
+disponibilidade operacional da reanálise.
 
 ## Dados
 
@@ -107,7 +111,7 @@ Descrição das colunas e auditoria da disponibilidade temporal das features:
 | `tasks_and_targets.md` | Tarefas 1 a 3, alvos e prevalências |
 | `feature_inventory.md` | Features, hora de disponibilidade e riscos de leakage |
 | `experimental_methodology.md` | Protocolos de avaliação, modelos, métricas e experiências |
-| `literature_review.md` | Revisão de literatura e contextualização (rascunho) |
+| `literature_review.md` | Revisão de literatura e contextualização; leituras ainda parciais |
 | `icnf_fire_desc_pt.md` | Dicionário de dados (fornecido pelo professor) |
 | `auditoria_disponibilidade_features_sgif_pt.md` | Auditoria da disponibilidade (fornecida pelo professor) |
 
@@ -440,16 +444,67 @@ Os folds espaciais e temporais mantêm os grupos territoriais/temporais; na
 avaliação aleatória da Tarefa 3 os grupos concelho-dia são indivisíveis, pelo
 que suspeitas da mesma freguesia e minuto não atravessam treino/validação/teste.
 
+### Respostas provisórias às RQ e limitações observadas
+
+A tabela resume os resultados temporais do HistGradientBoosting; a prevalência
+é a AP do baseline constante no mesmo teste.
+
+| RQ / tarefa | AP no teste temporal | Prevalência no teste | Leitura |
+|---|---:|---:|---|
+| RQ1 / Tarefa 1 | 0,3084 | 0,0607 | Há sinal preditivo acima do baseline neste período |
+| RQ2 / Tarefa 2 (`Amin` = 10 ha) | 0,0701 | 0,0031 | AP acima do baseline, mas a classe positiva é muito rara |
+| RQ3 / Tarefa 3 (`Amin` = 10 ha) | 0,1159 | 0,0446 | Discriminação acima do baseline, sem eliminar a elevada taxa de falsos negativos |
+
+Para a RQ4, a AP do HistGradientBoosting nos protocolos aleatório, temporal,
+espacial e espaciotemporal foi, respetivamente: Tarefa 1 — 0,5127, 0,3084,
+0,4799 e 0,2803; Tarefa 2 — 0,0920, 0,0701, 0,0832 e 0,0660; Tarefa 3 —
+0,1072, 0,1159, 0,0727 e 0,0851. Isto evidencia diferenças entre protocolos,
+mas não permite atribuí-las apenas à generalização: os períodos e as
+prevalências dos testes também diferem. A AP deve ser lida com a prevalência
+de cada teste, não como uma comparação direta entre populações diferentes.
+
+Limitações que os resultados e a documentação sustentam:
+
+- **Erros nos positivos:** com o limiar escolhido por F1 na validação, a taxa
+  de falsos negativos no teste temporal varia entre 61,1–67,6% na Tarefa 1,
+  82,0–87,3% na Tarefa 2 e 80,7–90,9% na Tarefa 3. O limiar não representa
+  necessariamente um compromisso operacional aceitável.
+- **Generalização espacial:** os folds são definidos por distrito; distritos
+  vizinhos podem continuar semelhantes. A sensibilidade por macro-regiões não
+  foi executada, pelo que não se deve afirmar independência espacial completa.
+- **Generalização temporal:** há um único corte principal (treino 2001–2017,
+  validação 2018–2020, teste 2021–2025); outros cortes temporais não foram
+  avaliados.
+- **Negativos e qualidade do registo:** os dias sem registo são tratados como
+  dias sem incêndio, mas essa equivalência não foi verificada por uma fonte
+  independente. Existem também ocorrências com área zero e possíveis
+  duplicados; estes últimos não são duplicados confirmados. A análise de
+  sensibilidade à exclusão dos sinalizados alterou pouco a AP média.
+- **CEMS:** a ablação é retrospetiva. O alinhamento com FWI do ICNF favorece a
+  mesma data, mas não confirma a hora física nem quando o produto estaria
+  disponível em operação; não apresentar o ganho como prova de previsão
+  operacional.
+- **Âmbito dos modelos e decisões:** a comparação usa poucos modelos; a E5
+  testa estratégias de desbalanceamento apenas na logística. O limiar otimiza
+  F1, não custos de erro, e não foi demonstrada calibração das probabilidades.
+- **Explicabilidade:** permutação e dependência parcial descrevem o
+  comportamento do modelo, não causalidade; variáveis correlacionadas podem
+  repartir ou distorcer a importância.
+- **Literatura:** a leitura integral de Saito e Rehmsmeier sustenta a escolha
+  da AP para classes raras, mas o artigo estuda bioinformática, não incêndios.
+  A revisão não é exaustiva e as leituras de Vitolo e Jain ainda precisam de
+  confirmação no texto integral.
+
 ## Reprodutibilidade
 
 - Seed global em `configs/config.yaml` (`seed: 42`), registada em cada experiência.
 - Cada execução regista: versão do dataset, período
   de estudo, âmbito geográfico, tarefa, momento da previsão, `Amin`, conjunto
   de features, protocolo de treino/validação/teste, modelo, hiperparâmetros,
-  seed e métricas numa linha de `results/experiments.jsonl`. O ficheiro tem
-  atualmente 252 registos, incluindo os 102 resultados dos modelos aprendidos
-  nas 51 dobras não temporais e 54 registos de sensibilidade a possíveis
-  duplicados da Tarefa 3.
+  seed e métricas numa linha de `results/experiments.jsonl`. Na verificação de
+  2026-11-29, o ficheiro continha 690 registos. O total inclui tarefas,
+  protocolos, limiares `Amin`, seeds e sensibilidades; não é apenas a contagem
+  da avaliação principal.
 
   Os intervalos mensais de 95% para a AP estão em
   `results/uncertainty.jsonl`, com 108 registos de seed 42 e 1000 réplicas por
@@ -487,10 +542,12 @@ intervalos sobre a média de folds.
   final só é conhecida quando o incêndio se extingue.
 - Os índices FWI do ficheiro do ICNF ficam fora das features principais até se
   confirmar a hora de cálculo.
-- Divisões propostas (a rever): treino 2001–2017, validação 2018–2020, teste
-  2021–2025; folds espaciais por distrito. Ver `docs/experimental_methodology.md`.
+- Divisão temporal principal: treino 2001–2017, validação 2018–2020, teste
+  2021–2025; avaliação espacial por folds de distrito. As limitações e
+  sensibilidades ainda não executadas estão em `docs/experimental_methodology.md`.
 
 ## Licença e dados
 
-Os dados pertencem às instituições referidas. Este repositório contém apenas o
-código e a documentação.
+Os dados pertencem às instituições referidas. O repositório contém código,
+documentação e resultados selecionados; os dados brutos e os datasets
+processados permanecem fora do Git.
