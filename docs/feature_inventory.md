@@ -46,8 +46,8 @@ ocorrências sem `DataHora_Extincao` contam para a contagem, mas não para a ár
 
 | Feature | Fonte | Disponível em | Estado |
 |---|---|---|---|
-| Índices de perigo (`FWI`, `FFMC`, `DMC`, `DC`, `ISI`, `BUI`, `DSR`) dos dias d−1, d−2, … | CEMS (ERA5) | Comparação com o ICNF apoia a mesma data diária (Spearman 0,911 em agosto de 2017), mas não confirma a hora física nem a disponibilidade em tempo real | Pendente; só em ablação retrospetiva, sem alegação operacional |
-| Agregados desses índices (máximo e média em 3 e 7 dias) | CEMS | Usam apenas dias anteriores; sujeitos à mesma incerteza de disponibilidade | Pendente; só em ablação retrospetiva |
+| Índices de perigo (`FWI`, `FFMC`, `DMC`, `DC`, `ISI`, `BUI`, `DSR`) dos dias d−1 e d−2 | CEMS (ERA5) | A comparação 2001–2025 com o ICNF favorece a mesma data (Spearman 0,939), mas não confirma a hora física nem a disponibilidade em tempo real | Integrados; ablação retrospetiva temporal/espacial em execução, sem alegação operacional |
+| Agregados desses índices (máximo e média em 3 e 7 dias) | CEMS | Calculados apenas com dias anteriores; sujeitos à mesma incerteza de disponibilidade | Construídos; incluídos na ablação retrospetiva |
 | Índices do **dia d** | CEMS | **Não** para previsão às 23:59 de d−1: a reanálise não é uma previsão disponível antecipadamente | Excluída do conjunto principal; só como experiência "previsão perfeita" (limite superior) |
 | Características estáticas do concelho (área, ocupação do solo) | CAOP e outras | Estáticas, mas a validade temporal tem de ser justificada | Planeada, opcional |
 

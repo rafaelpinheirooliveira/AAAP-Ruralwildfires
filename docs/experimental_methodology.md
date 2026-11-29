@@ -170,11 +170,21 @@ correlacionados e um *bootstrap* simples subestimaria a incerteza.
 **Ablação (E3).**
 - Tarefas 1 e 2: calendário → + histórico → + meteorologia (CEMS) →
   + localização.
-- Tarefa 3: calendário e hora → + localização → + variáveis pendentes
-  (`FonteAlerta`, áreas protegidas) → + índices FWI, quando estiverem
-  confirmados.
+- Tarefa 3: calendário e hora → + meteorologia (CEMS) → + localização.
+- O bloco meteorológico contém os sete índices CEMS, com lags d−1 e d−2 e
+  médias/máximos dos três e sete dias anteriores. Os dados são retrospetivos:
+  a hora exata e a latência operacional da reanálise não foram demonstradas.
+- Comparar as ablações nos protocolos temporal e espacial, `Amin` = 10 ha,
+  com logística e HistGradientBoosting; manter os resultados sem CEMS como
+  referência e em ficheiro de resultados separado.
 - A comparação **com e sem localização** é essencial na avaliação espacial,
   para saber se o modelo só decora regiões.
+- A E3 foi executada para as três tarefas, nos protocolos temporal e espacial,
+  com `Amin` = 10 ha, seed 42, logística e HistGradientBoosting. Os 154
+  registos de experiência, detalhados por modelo e dobra, estão em
+  `results/cems_ablation.jsonl`; as médias de AP e diferenças emparelhadas
+  entre etapas estão em `results/cems_ablation_summary.json`. A tabela de
+  resultados e os ganhos de AP estão no README.
 
 **Cautelas na interpretação (E10).** A importância por permutação pode ser
 subestimada ou redistribuída entre variáveis correlacionadas (por exemplo, as
@@ -306,9 +316,8 @@ da população sinalizada, não corrige fuga entre divisões.
   acrescentado para continuar uma execução interrompida.
 - Todos os conjuntos de features vêm das listas definidas no código
   (`FEATURES_AT_2359`, `FEATURES_AT_ALERT`). As ablações CEMS acrescentam
-  explicitamente os índices de d−1. A implementação atual usa as sete
-  componentes no atraso de um dia; as janelas de 3 e 7 dias são geradas, mas
-  ainda não fazem parte das experiências do runner.
+  explicitamente as sete componentes nos atrasos d−1 e d−2 e as médias/máximos
+  das janelas de 3 e 7 dias, calculadas sem incluir o dia previsto.
 - O runner permite retomar uma execução com `--resume`, saltando combinações
   tarefa/alvo/protocolo/conjunto de features/dobra/modelo já presentes no
   ficheiro de saída.
@@ -363,3 +372,8 @@ resultados espaciais.
   fazer.
 - A E10 foi concluída para as três tarefas e ambos os modelos no teste temporal;
   os resultados não alteraram seleção de features nem hiperparâmetros.
+- A integração CEMS anual 2000–2025, as features de 2001–2025, a validação de
+  alinhamento FWI e a E3 nos protocolos temporal e espacial estão concluídas.
+  A E3 é retrospetiva e deve ser interpretada separadamente da referência sem
+  CEMS, pois a hora física e a latência operacional do produto não estão
+  confirmadas.

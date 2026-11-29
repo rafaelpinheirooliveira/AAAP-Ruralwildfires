@@ -42,9 +42,9 @@ A área ardida final só é usada para construir o alvo, nunca como feature.
 - [x] Definição das tarefas e dos alvos (`docs/tasks_and_targets.md`)
 - [x] Inventário de features com hora de disponibilidade e riscos de leakage (`docs/feature_inventory.md`)
 - [x] Metodologia experimental preliminar (`docs/experimental_methodology.md`)
-- [x] Documentação das fontes: ICNF e CAOP; teste CEMS descarregado, inspecionado e agregado
-- [x] Avaliação exploratória da data diária CEMS contra o FWI do ICNF
-- [x] Scripts de integração espacial e construção de features CEMS até d−1
+- [x] Documentação das fontes: ICNF, CAOP e CEMS anual 2000–2025
+- [x] Agregação espacial dos 26 anos CEMS e construção das features até d−1
+- [x] Comparação do FWI CEMS com o ICNF nas ocorrências de 2001–2025
 - [x] Avaliação reprodutível sem CEMS: modelos temporais, aleatórios, espaciais e espaciotemporais
 - [x] Sensibilidade da Tarefa 3 sem os 8 378 registos marcados como possíveis duplicados
 - [x] Sensibilidade a `Amin` (5, 10, 50 e 100 ha) nas Tarefas 2 e 3
@@ -52,17 +52,14 @@ A área ardida final só é usada para construir o alvo, nunca como feature.
 - [x] Incerteza por bootstrap mensal em blocos
 - [x] E9 — análise de erros no teste temporal principal, para as três tarefas e dois modelos
 - [x] E10 — importância por permutação e dependência parcial nos três alvos
-- [ ] CEMS anual 2001–2025: só 2001 e 2002 obtidos; 2003–2021 sem descarga
-      após duas tentativas por ano; 2022–2025 ainda por testar. O ficheiro de
-      agosto de 2017 é apenas um teste mensal; falta a integração completa e a
-      ablação meteorológica.
+- [x] E3 — ablação meteorológica CEMS (Amin=10 ha), protocolos temporal e
+      espacial, três tarefas e dois modelos
 - [ ] Revisão de literatura: rascunho atualizado; três artigos prioritários revistos, leituras secundárias pendentes
 
-**Para o Milestone 2:** concluir a avaliação de referência sem meteorologia
-(já executada), tentar obter o CEMS e, se possível, acrescentá-lo como ablação
-retrospetiva. A comparação com o ICNF favorece o alinhamento pela mesma data
-de calendário, mas não confirma a hora exata nem a disponibilidade operacional
-da reanálise. O CEMS não é necessário para os resultados aqui apresentados.
+**Para o Milestone 2:** a série CEMS anual foi obtida e integrada, e a ablação
+retrospetiva com meteorologia foi concluída. A comparação com o ICNF favorece
+o alinhamento pela mesma data de calendário, mas não confirma a hora física
+exata nem a disponibilidade operacional da reanálise.
 
 ## Dados
 
@@ -70,7 +67,7 @@ da reanálise. O CEMS não é necessário para os resultados aqui apresentados.
 |---|---|---|---|
 | Registos de incêndios SGIF 2001–2025 | ICNF | 497 478 ocorrências, 41 colunas, Portugal continental (278 concelhos), de 2001-01-05 a 2025-12-31 | Obtido |
 | Limites administrativos (CAOP2025) | DGT | Geometrias e áreas dos concelhos | Obtida localmente; ficheiros fora do Git |
-| Índices de perigo de incêndio diários (CEMS, ERA5) | Copernicus | FWI e componentes, grelha de 0,25° | Teste agregado; anuais de 2001–2002 obtidos; restantes por obter; hora/disponibilidade exatas pendentes |
+| Índices de perigo de incêndio diários (CEMS, ERA5) | Copernicus | FWI e componentes, grelha de 0,25° | Anuais 2000–2025 agregados; features construídas para 2001–2025; hora/disponibilidade exatas pendentes |
 
 Os dados **não são versionados no Git**. O ficheiro de registos do ICNF foi
 fornecido pelo professor da UC. Para reproduzir o projeto:
@@ -141,30 +138,38 @@ python src/build_territory_day_dataset.py   # -> data/processed/territory_day.pa
 python src/eda_burned_area.py               # -> results/figures/ e results/amin_candidates.md
 ```
 
-### Meteorologia (CEMS), a partir do Milestone 2
+### Meteorologia (CEMS)
 
-Requer conta gratuita no portal do Copernicus e as credenciais em `~/.cdsapirc`.
+Os NetCDF anuais locais cobrem 2000–2025; 2000 fornece o aquecimento das
+janelas no início de 2001. Os dados brutos não são versionados no Git. Para
+obter a série de novo, configurar `~/.cdsapirc` e executar
+`python src\download_cems.py`; o descarregador pede também 2000 e reconhece
+ficheiros anuais com nomes `CEMS_YYYY.nc` ou `cems_fire_YYYY.nc`. Depois de
+obter os ficheiros e a CAOP2025, reproduzir a integração e a validação:
 
 ```bash
-python src/download_cems.py --test       # só agosto de 2017
-python src/inspect_cems.py data/raw/cems/cems_fire_2017-08_test.nc
-python src/integrate_cems.py --test      # agrega o teste aos concelhos CAOP2025
-python src/attach_cems_features.py --test  # verifica os lags no mês de teste
-python src/download_cems.py              # 2001 a 2025, um ficheiro por ano
-python src/integrate_cems.py             # após concluir a descarga anual
-python src/attach_cems_features.py       # lags e janelas até d-1 para ablações retrospetivas
+python src/integrate_cems.py
+python src/attach_cems_features.py
+python src/validate_cems_fwi.py
 ```
 
-O descarregador pode ser limitado a um ano com `--year 2003`. Cada ano tem
-duas tentativas, com espera de 30 segundos por pedido; se continuar apenas
-`accepted`, pede o cancelamento e avança, permitindo retomar sem bloquear nos
-anos seguintes.
+O agregador aceita `CEMS_YYYY.nc` e `cems_fire_YYYY.nc`; inclui 2000 para
+calcular as janelas completas de sete dias desde 1 de janeiro de 2001. A
+integração espacial calcula a média ponderada pela área de interseção com os
+278 concelhos. As features incluem valores de d−1 e d−2 e médias/máximos dos
+três e sete dias anteriores; a série final contém apenas 2001–2025.
+O sidecar `data/processed/cems_features.parquet` é unido aos datasets base
+durante o carregamento das experiências, pelas chaves data e concelho; os
+parquets originais de ocorrências e concelho-dia não são sobrescritos.
 
-O alinhamento no mesmo dia teve correlação de Spearman 0,911 com o FWI do
-ICNF em agosto de 2017, superior aos alinhamentos com um ou dois dias de atraso.
-Isto apoia a data diária, não prova a hora física nem a disponibilidade em
-tempo real. A experiência CEMS usa só dados até d−1 e não sustenta uma alegação
-de previsão operacional.
+A comparação 2001–2025 do FWI CEMS municipal com o FWI do ICNF nas ocorrências
+teve Spearman 0,939 ao alinhar a mesma data, 0,902 ao usar o dia anterior e
+0,833 o dia seguinte (nível ocorrência); em médias concelho-dia, 0,952, 0,916
+e 0,853, respetivamente. O carimbo `valid_time` observado nos ficheiros é
+00:00 UTC. A associação apoia o alinhamento de calendário, mas não determina
+a hora física a que o índice se refere nem a latência de publicação. Por isso,
+as experiências usam apenas dados até d−1 e são retrospetivas, não previsões
+operacionais.
 
 ### Modelação e avaliação
 
@@ -185,6 +190,9 @@ prevalência, histórico recente quando aplicável, regressão logística e
 HistGradientBoosting; os limiares dos modelos são escolhidos na validação.
 `--resume` retoma execuções interrompidas sem repetir dobras já guardadas.
 Features CEMS só entram quando se escolhe explicitamente um conjunto `*-cems`.
+Nos conjuntos CEMS, a logística usa `max_iter=1000` para convergir com as
+features meteorológicas; esse valor fica registado nos parâmetros da execução.
+As experiências de referência sem CEMS mantêm a configuração original.
 Para a sensibilidade a possíveis duplicados da Tarefa 3, acrescenta
 `--exclude-possible-duplicates`; os resultados ficam identificados no JSONL.
 
@@ -241,7 +249,57 @@ nas nove combinações. A dispersão entre folds é importante, sobretudo nos
 protocolos espaciais, e os valores não devem ser comparados sem considerar a
 prevalência e a composição de cada teste. Isto completa a comparação de
 referência sem CEMS. As análises E4 e E5 são apresentadas abaixo; a ablação
-meteorológica continua dependente de dados CEMS suficientes.
+meteorológica com CEMS está documentada na secção seguinte.
+
+### Ablação meteorológica CEMS (E3)
+
+Esta comparação é retrospetiva e usa `Amin` = 10 ha, seed 42, logística e
+HistGradientBoosting, nos testes temporal e espacial. A ordem das ablações é:
+
+| Tarefa | Etapas dos conjuntos de features |
+|---|---|
+| 1 e 2 | `calendar` → `history` → `history-cems` → `history-location-cems` |
+| 3 | `temporal` → `temporal-cems` → `temporal-location-cems` |
+
+Cada etapa usa o mesmo protocolo e as mesmas dobras, permitindo comparar AP
+emparelhada. Os resultados completos ficam em
+`results/cems_ablation.jsonl`; para validar a cobertura de todas as tarefas,
+protocolos e modelos e calcular diferenças entre etapas:
+
+```powershell
+python src\run_cems_ablation.py --dry-run
+python src\run_cems_ablation.py
+python src\summarize_cems_ablation.py
+```
+
+Foram verificados 154 registos (três tarefas, dois protocolos, dois modelos e
+as respetivas etapas). A tabela apresenta a AP média; nos protocolos espaciais,
+mostra média ± desvio padrão entre seis folds. O protocolo temporal tem um
+único período de teste, pelo que não tem desvio entre folds.
+
+| Tarefa | Protocolo | Modelo | Base | +Histórico | +CEMS | +Localização |
+|---|---|---|---:|---:|---:|---:|
+| 1 | Temporal | Logística | 0,0552 | 0,2865 | 0,3096 | 0,3159 |
+| 1 | Temporal | HistGradientBoosting | 0,1211 | 0,3084 | 0,3344 | 0,3423 |
+| 1 | Espacial | Logística | 0,1113 ± 0,0317 | 0,4478 ± 0,1202 | 0,4740 ± 0,1262 | 0,4779 ± 0,1273 |
+| 1 | Espacial | HistGradientBoosting | 0,2313 ± 0,0655 | 0,4799 ± 0,1222 | 0,5021 ± 0,1268 | 0,5028 ± 0,1266 |
+| 2 | Temporal | Logística | 0,0027 | 0,0376 | 0,0390 | 0,0398 |
+| 2 | Temporal | HistGradientBoosting | 0,0063 | 0,0701 | 0,0759 | 0,0881 |
+| 2 | Espacial | Logística | 0,0059 ± 0,0027 | 0,0596 ± 0,0256 | 0,0696 ± 0,0269 | 0,0708 ± 0,0307 |
+| 2 | Espacial | HistGradientBoosting | 0,0189 ± 0,0076 | 0,0832 ± 0,0348 | 0,0962 ± 0,0376 | 0,0998 ± 0,0382 |
+| 3 | Temporal | Logística | 0,0390 | — | 0,0679 | 0,0770 |
+| 3 | Temporal | HistGradientBoosting | 0,0553 | — | 0,0782 | 0,1236 |
+| 3 | Espacial | Logística | 0,0340 ± 0,0114 | — | 0,0622 ± 0,0174 | 0,0674 ± 0,0246 |
+| 3 | Espacial | HistGradientBoosting | 0,0524 ± 0,0146 | — | 0,0780 ± 0,0202 | 0,0881 ± 0,0152 |
+
+Adicionar CEMS aumentou a AP média em todas as combinações. O ganho emparelhado
+foi de 0,0231–0,0260 na Tarefa 1 temporal e 0,0222–0,0262 na espacial; na
+Tarefa 2, 0,0014–0,0058 e 0,0100–0,0129, respetivamente; na Tarefa 3,
+0,0229–0,0289 e 0,0256–0,0282. A localização acrescentou ganhos menores e
+mais variáveis entre folds, em especial na avaliação espacial. Estes são
+resultados retrospetivos: não provam que o CEMS estivesse disponível à hora
+operacional da previsão. Os contrastes emparelhados por etapa estão em
+`results/cems_ablation_summary.json`.
 
 ### Sensibilidade ao limiar `Amin` (Tarefas 2 e 3)
 

@@ -1,0 +1,1000 @@
+{
+  "created_at_utc": "2026-11-29T13:35:12.199849+00:00",
+  "input": "results\\cems_ablation.jsonl",
+  "amin_ha": 10,
+  "seed": 42,
+  "records": 154,
+  "expected_records": 154,
+  "protocols": [
+    "temporal",
+    "spatial"
+  ],
+  "models": [
+    "logistic",
+    "histgb"
+  ],
+  "summary": [
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "calendar",
+      "folds": 1,
+      "average_precision_mean": 0.05523999114122197,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.12931415765023674
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "history",
+      "folds": 1,
+      "average_precision_mean": 0.2864809054219386,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.31573284387411193
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "history-cems",
+      "folds": 1,
+      "average_precision_mean": 0.3095951773738907,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.3370913190529876
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "history-location-cems",
+      "folds": 1,
+      "average_precision_mean": 0.315929742180228,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.34422253186767815
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "calendar",
+      "folds": 1,
+      "average_precision_mean": 0.12114492953126871,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.20578029438224332
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "history",
+      "folds": 1,
+      "average_precision_mean": 0.3084479978754155,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.3434615219475891
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "history-cems",
+      "folds": 1,
+      "average_precision_mean": 0.33443701931633674,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.3637416825095057
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "history-location-cems",
+      "folds": 1,
+      "average_precision_mean": 0.3422529074194276,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.060688141710071156,
+      "f1_mean": 0.3711979795761502
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "calendar",
+      "folds": 6,
+      "average_precision_mean": 0.1112903395232721,
+      "average_precision_sd_between_folds": 0.03171261973252632,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.2364676714097814
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "history",
+      "folds": 6,
+      "average_precision_mean": 0.4477633119340418,
+      "average_precision_sd_between_folds": 0.12015122209675534,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.4369621788497056
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "history-cems",
+      "folds": 6,
+      "average_precision_mean": 0.4739698234914323,
+      "average_precision_sd_between_folds": 0.12617059531196434,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.46674770297883267
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "history-location-cems",
+      "folds": 6,
+      "average_precision_mean": 0.4779006943845811,
+      "average_precision_sd_between_folds": 0.12726691809561597,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.46446431555710704
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "calendar",
+      "folds": 6,
+      "average_precision_mean": 0.23129324803063464,
+      "average_precision_sd_between_folds": 0.06546425893295697,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.3202350976510292
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "history",
+      "folds": 6,
+      "average_precision_mean": 0.4798790878100747,
+      "average_precision_sd_between_folds": 0.12221430491436092,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.46755829642647656
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "history-cems",
+      "folds": 6,
+      "average_precision_mean": 0.5020921010515401,
+      "average_precision_sd_between_folds": 0.12682205205722272,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.4860336023700073
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "history-location-cems",
+      "folds": 6,
+      "average_precision_mean": 0.5027709542862208,
+      "average_precision_sd_between_folds": 0.1266343665241939,
+      "test_prevalence_mean": 0.1133168374929014,
+      "f1_mean": 0.47948843856180884
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "calendar",
+      "folds": 1,
+      "average_precision_mean": 0.0026535135097053076,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.006723238278656326
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "history",
+      "folds": 1,
+      "average_precision_mean": 0.03759584089199289,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.1041827046445984
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "history-cems",
+      "folds": 1,
+      "average_precision_mean": 0.03903939306866376,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.10197044334975369
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "history-location-cems",
+      "folds": 1,
+      "average_precision_mean": 0.03983961033449726,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.08745519713261649
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "calendar",
+      "folds": 1,
+      "average_precision_mean": 0.006326753792733439,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.012237960339943343
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "history",
+      "folds": 1,
+      "average_precision_mean": 0.0701159398124593,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.1471264367816092
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "history-cems",
+      "folds": 1,
+      "average_precision_mean": 0.07591694798115038,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.1515253100905129
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "history-location-cems",
+      "folds": 1,
+      "average_precision_mean": 0.08807432877759037,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.003146004554516299,
+      "f1_mean": 0.1573786175556087
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "calendar",
+      "folds": 6,
+      "average_precision_mean": 0.005925097515743155,
+      "average_precision_sd_between_folds": 0.002652855566501194,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.015473120708353843
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "history",
+      "folds": 6,
+      "average_precision_mean": 0.05963248747116622,
+      "average_precision_sd_between_folds": 0.025623960751958542,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.10422446924101471
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "history-cems",
+      "folds": 6,
+      "average_precision_mean": 0.0696261354770674,
+      "average_precision_sd_between_folds": 0.026861285330322632,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.125653888982873
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "history-location-cems",
+      "folds": 6,
+      "average_precision_mean": 0.07078440984198049,
+      "average_precision_sd_between_folds": 0.03071584176201255,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.1174876861326636
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "calendar",
+      "folds": 6,
+      "average_precision_mean": 0.018873219722370462,
+      "average_precision_sd_between_folds": 0.007622858107607852,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.04627115806399295
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "history",
+      "folds": 6,
+      "average_precision_mean": 0.08320096523049542,
+      "average_precision_sd_between_folds": 0.03476296757215946,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.14593587984821862
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "history-cems",
+      "folds": 6,
+      "average_precision_mean": 0.09615008065277152,
+      "average_precision_sd_between_folds": 0.03764406834356848,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.1632138361808761
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "history-location-cems",
+      "folds": 6,
+      "average_precision_mean": 0.09980195885026343,
+      "average_precision_sd_between_folds": 0.03821839720417658,
+      "test_prevalence_mean": 0.00578953797899224,
+      "f1_mean": 0.15642975561018505
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "temporal",
+      "folds": 1,
+      "average_precision_mean": 0.03895274887124897,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.044551163649796825,
+      "f1_mean": 0.06120582120582121
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "temporal-cems",
+      "folds": 1,
+      "average_precision_mean": 0.0678708859459125,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.044551163649796825,
+      "f1_mean": 0.11780087598875597
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "logistic",
+      "feature_set": "temporal-location-cems",
+      "folds": 1,
+      "average_precision_mean": 0.0770469194487601,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.044551163649796825,
+      "f1_mean": 0.11769598669161987
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "temporal",
+      "folds": 1,
+      "average_precision_mean": 0.05534442925506497,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.044551163649796825,
+      "f1_mean": 0.10002092487968194
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "temporal-cems",
+      "folds": 1,
+      "average_precision_mean": 0.0782081839733247,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.044551163649796825,
+      "f1_mean": 0.12314915131816541
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "histgb",
+      "feature_set": "temporal-location-cems",
+      "folds": 1,
+      "average_precision_mean": 0.12356355881543271,
+      "average_precision_sd_between_folds": 0.0,
+      "test_prevalence_mean": 0.044551163649796825,
+      "f1_mean": 0.17129735935706086
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "temporal",
+      "folds": 6,
+      "average_precision_mean": 0.03400829109763099,
+      "average_precision_sd_between_folds": 0.011400850502795422,
+      "test_prevalence_mean": 0.03459490169167993,
+      "f1_mean": 0.06711055156610017
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "temporal-cems",
+      "folds": 6,
+      "average_precision_mean": 0.062246642881361634,
+      "average_precision_sd_between_folds": 0.017399723446543745,
+      "test_prevalence_mean": 0.03459490169167993,
+      "f1_mean": 0.10548103933940682
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "logistic",
+      "feature_set": "temporal-location-cems",
+      "folds": 6,
+      "average_precision_mean": 0.06740073065727409,
+      "average_precision_sd_between_folds": 0.024598208252750015,
+      "test_prevalence_mean": 0.03459490169167993,
+      "f1_mean": 0.1093303443889523
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "temporal",
+      "folds": 6,
+      "average_precision_mean": 0.0524452360056199,
+      "average_precision_sd_between_folds": 0.014564194219223827,
+      "test_prevalence_mean": 0.03459490169167993,
+      "f1_mean": 0.0888828891823581
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "temporal-cems",
+      "folds": 6,
+      "average_precision_mean": 0.07804782804635056,
+      "average_precision_sd_between_folds": 0.020221373222251194,
+      "test_prevalence_mean": 0.03459490169167993,
+      "f1_mean": 0.13074204799135455
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "histgb",
+      "feature_set": "temporal-location-cems",
+      "folds": 6,
+      "average_precision_mean": 0.08808088762932946,
+      "average_precision_sd_between_folds": 0.015203634104868503,
+      "test_prevalence_mean": 0.03459490169167993,
+      "f1_mean": 0.14360017282030554
+    }
+  ],
+  "paired_stage_contrasts": [
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.23124091428071664,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.23124091428071664
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.023114271951952092,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.023114271951952092
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.006334564806337317,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.006334564806337317
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.18730306834414678,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.18730306834414678
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.025989021440921245,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.025989021440921245
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.007815888103090862,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.007815888103090862
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.3364729724107696,
+      "average_precision_delta_sd_between_folds": 0.0905065486144228,
+      "fold_deltas": {
+        "district-fold-0": 0.44978402148279917,
+        "district-fold-1": 0.18328231793761485,
+        "district-fold-2": 0.3740776981987213,
+        "district-fold-3": 0.33274942346690484,
+        "district-fold-4": 0.37949989871393297,
+        "district-fold-5": 0.29944447466464497
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.026206511557390552,
+      "average_precision_delta_sd_between_folds": 0.009122566693259122,
+      "fold_deltas": {
+        "district-fold-0": 0.02667001779847733,
+        "district-fold-1": 0.009270054931038302,
+        "district-fold-2": 0.03395214663017099,
+        "district-fold-3": 0.03352948851477966,
+        "district-fold-4": 0.024221602678198173,
+        "district-fold-5": 0.02959575879167886
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.003930870893148734,
+      "average_precision_delta_sd_between_folds": 0.002559585023056524,
+      "fold_deltas": {
+        "district-fold-0": 0.007566878807899413,
+        "district-fold-1": 0.0029027513328357957,
+        "district-fold-2": 0.0020545012680351915,
+        "district-fold-3": 0.006783902656450402,
+        "district-fold-4": 0.0025828589332435037,
+        "district-fold-5": 0.0016943323604280969
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.24858583977944013,
+      "average_precision_delta_sd_between_folds": 0.06030330096376793,
+      "fold_deltas": {
+        "district-fold-0": 0.3311603357304228,
+        "district-fold-1": 0.14538479600145546,
+        "district-fold-2": 0.2650475312340071,
+        "district-fold-3": 0.25170040109557634,
+        "district-fold-4": 0.2638112998828297,
+        "district-fold-5": 0.23441067473234925
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.02221301324146534,
+      "average_precision_delta_sd_between_folds": 0.006484975243110941,
+      "fold_deltas": {
+        "district-fold-0": 0.02625064026109991,
+        "district-fold-1": 0.011204072462964176,
+        "district-fold-2": 0.026764486436981483,
+        "district-fold-3": 0.02822612601660557,
+        "district-fold-4": 0.01824312215576329,
+        "district-fold-5": 0.022589632115377623
+      }
+    },
+    {
+      "task": 1,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.0006788532346806245,
+      "average_precision_delta_sd_between_folds": 0.0014360695996117848,
+      "fold_deltas": {
+        "district-fold-0": 0.0003538352942077383,
+        "district-fold-1": 0.0013869578032286722,
+        "district-fold-2": 0.0021617098414616898,
+        "district-fold-3": -0.001999109523270315,
+        "district-fold-4": 0.0010379874651484933,
+        "district-fold-5": 0.0011317385273074687
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.03494232738228758,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.03494232738228758
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.001443552176670873,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.001443552176670873
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.0008002172658335,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.0008002172658335
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.06378918601972586,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.06378918601972586
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.005801008168691085,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.005801008168691085
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.012157380796439993,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.012157380796439993
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.05370738995542307,
+      "average_precision_delta_sd_between_folds": 0.023410944193627183,
+      "fold_deltas": {
+        "district-fold-0": 0.05416612582495134,
+        "district-fold-1": 0.012124019279060672,
+        "district-fold-2": 0.06359579095832169,
+        "district-fold-3": 0.08109280913547288,
+        "district-fold-4": 0.06445941440206002,
+        "district-fold-5": 0.046806180132671786
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.009993648005901181,
+      "average_precision_delta_sd_between_folds": 0.0029585133429046034,
+      "fold_deltas": {
+        "district-fold-0": 0.006464546772263262,
+        "district-fold-1": 0.010273275063239549,
+        "district-fold-2": 0.011754096491382302,
+        "district-fold-3": 0.011903088228072789,
+        "district-fold-4": 0.013276129115323096,
+        "district-fold-5": 0.006290752365126086
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.0011582743649130953,
+      "average_precision_delta_sd_between_folds": 0.007209855137207363,
+      "fold_deltas": {
+        "district-fold-0": 0.000882096466763585,
+        "district-fold-1": -0.009076938960432077,
+        "district-fold-2": 0.005363509122893975,
+        "district-fold-3": -0.005070087371569609,
+        "district-fold-4": 0.010591021333722889,
+        "district-fold-5": 0.00426004559809981
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "calendar",
+      "to_feature_set": "history",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.06432774550812496,
+      "average_precision_delta_sd_between_folds": 0.027760415984296672,
+      "fold_deltas": {
+        "district-fold-0": 0.061564578656349025,
+        "district-fold-1": 0.017720344508909358,
+        "district-fold-2": 0.08514186006479141,
+        "district-fold-3": 0.08446685722222155,
+        "district-fold-4": 0.088524932427551,
+        "district-fold-5": 0.04854790016892739
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "history",
+      "to_feature_set": "history-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.012949115422276093,
+      "average_precision_delta_sd_between_folds": 0.004920694994676422,
+      "fold_deltas": {
+        "district-fold-0": 0.01575302468319227,
+        "district-fold-1": 0.008168922877706711,
+        "district-fold-2": 0.018906042124572003,
+        "district-fold-3": 0.0075939183425538515,
+        "district-fold-4": 0.017189295140862093,
+        "district-fold-5": 0.010083489364769632
+      }
+    },
+    {
+      "task": 2,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "history-cems",
+      "to_feature_set": "history-location-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.0036518781974919172,
+      "average_precision_delta_sd_between_folds": 0.006397832808978124,
+      "fold_deltas": {
+        "district-fold-0": 0.013521238536223293,
+        "district-fold-1": 0.0024644954900194457,
+        "district-fold-2": 0.0045297444519143415,
+        "district-fold-3": -0.006162125548634725,
+        "district-fold-4": 0.005868163091508671,
+        "district-fold-5": 0.0016897531639204766
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "temporal",
+      "to_feature_set": "temporal-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.028918137074663536,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.028918137074663536
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "logistic",
+      "from_feature_set": "temporal-cems",
+      "to_feature_set": "temporal-location-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.009176033502847597,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.009176033502847597
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "temporal",
+      "to_feature_set": "temporal-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.02286375471825973,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.02286375471825973
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "temporal",
+      "model": "histgb",
+      "from_feature_set": "temporal-cems",
+      "to_feature_set": "temporal-location-cems",
+      "paired_folds": 1,
+      "average_precision_delta_mean": 0.04535537484210801,
+      "average_precision_delta_sd_between_folds": 0.0,
+      "fold_deltas": {
+        "temporal-2021-2025": 0.04535537484210801
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "temporal",
+      "to_feature_set": "temporal-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.028238351783730645,
+      "average_precision_delta_sd_between_folds": 0.006767091691567604,
+      "fold_deltas": {
+        "district-fold-0": 0.01812819721204788,
+        "district-fold-1": 0.03163423670763584,
+        "district-fold-2": 0.029329829129797,
+        "district-fold-3": 0.03740120394722479,
+        "district-fold-4": 0.023018307689740475,
+        "district-fold-5": 0.029918336015937873
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "logistic",
+      "from_feature_set": "temporal-cems",
+      "to_feature_set": "temporal-location-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.00515408777591246,
+      "average_precision_delta_sd_between_folds": 0.011413006706720782,
+      "fold_deltas": {
+        "district-fold-0": -0.0011640785198734696,
+        "district-fold-1": -0.007479460612891772,
+        "district-fold-2": 0.025766987660009927,
+        "district-fold-3": 0.0064667649170403185,
+        "district-fold-4": 0.0068859412120585925,
+        "district-fold-5": 0.0004483719991311627
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "temporal",
+      "to_feature_set": "temporal-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.02560259204073066,
+      "average_precision_delta_sd_between_folds": 0.007059469093653842,
+      "fold_deltas": {
+        "district-fold-0": 0.01690002118640995,
+        "district-fold-1": 0.03364371386843988,
+        "district-fold-2": 0.02986013118618274,
+        "district-fold-3": 0.03186839137372638,
+        "district-fold-4": 0.01949461140580458,
+        "district-fold-5": 0.0218486832238204
+      }
+    },
+    {
+      "task": 3,
+      "protocol": "spatial",
+      "model": "histgb",
+      "from_feature_set": "temporal-cems",
+      "to_feature_set": "temporal-location-cems",
+      "paired_folds": 6,
+      "average_precision_delta_mean": 0.010033059582978898,
+      "average_precision_delta_sd_between_folds": 0.008517293753834298,
+      "fold_deltas": {
+        "district-fold-0": 0.02201852381944361,
+        "district-fold-1": 0.014145422298751958,
+        "district-fold-2": 0.013010721174228093,
+        "district-fold-3": -0.0006161212490130158,
+        "district-fold-4": 0.010530836240781938,
+        "district-fold-5": 0.0011089752136808073
+      }
+    }
+  ]
+}

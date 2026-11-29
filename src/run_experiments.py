@@ -37,7 +37,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from attach_cems_features import CEMS_VARIABLES
+from attach_cems_features import FEATURES_CEMS_LAGGED
 from build_territory_day_dataset import FEATURES_AT_2359
 from integrate_cems import load_municipalities
 
@@ -50,7 +50,7 @@ RESULTS = ROOT / "results/experiments.jsonl"
 
 DAILY_CALENDAR = ["feat_mes", "feat_dia_do_ano", "feat_dia_da_semana"]
 ALERT_CALENDAR = ["feat_mes", "feat_dia_do_ano", "feat_dia_da_semana", "feat_hora"]
-CEMS_LAG1 = [f"{feature}_lag1" for feature in CEMS_VARIABLES]
+CEMS_FEATURE_COLUMNS = FEATURES_CEMS_LAGGED
 PROTOCOLS = ("random", "temporal", "spatial", "spatiotemporal")
 MODELS = ("prior", "history", "logistic", "histgb")
 
@@ -71,16 +71,19 @@ def _features(task: int, feature_set: str) -> list[str]:
             "calendar": DAILY_CALENDAR,
             "history": FEATURES_AT_2359,
             "history-location": FEATURES_AT_2359 + ["feat_centroid_latitude", "feat_centroid_longitude"],
-            "history-cems": FEATURES_AT_2359 + CEMS_LAG1,
+            "history-cems": FEATURES_AT_2359 + CEMS_FEATURE_COLUMNS,
             "history-location-cems": (
-                FEATURES_AT_2359 + ["feat_centroid_latitude", "feat_centroid_longitude"] + CEMS_LAG1
+                FEATURES_AT_2359 + ["feat_centroid_latitude", "feat_centroid_longitude"] + CEMS_FEATURE_COLUMNS
             ),
         }
     else:
         options = {
             "temporal": ALERT_CALENDAR,
             "temporal-location": ALERT_CALENDAR + ["feat_latitude", "feat_longitude"],
-            "temporal-location-cems": ALERT_CALENDAR + ["feat_latitude", "feat_longitude"] + CEMS_LAG1,
+            "temporal-cems": ALERT_CALENDAR + CEMS_FEATURE_COLUMNS,
+            "temporal-location-cems": (
+                ALERT_CALENDAR + ["feat_latitude", "feat_longitude"] + CEMS_FEATURE_COLUMNS
+            ),
         }
     if feature_set not in options:
         valid = ", ".join(options)
@@ -112,7 +115,7 @@ def _load_data(
         raise ValueError("A exclusão de possíveis duplicados só se aplica à Tarefa 3.")
 
     excluded_duplicate_rows = 0
-    derived_features = set(CEMS_LAG1) | {
+    derived_features = set(CEMS_FEATURE_COLUMNS) | {
         "feat_centroid_latitude", "feat_centroid_longitude",
     }
     source_features = [feature for feature in features if feature not in derived_features]
@@ -144,7 +147,7 @@ def _load_data(
                 .reset_index(drop=True)
             )
 
-    if any(feature in CEMS_LAG1 for feature in features):
+    if any(feature in CEMS_FEATURE_COLUMNS for feature in features):
         if not CEMS_FEATURES.is_file():
             raise FileNotFoundError(
                 f"Features CEMS não encontradas: {CEMS_FEATURES}. "
@@ -154,7 +157,11 @@ def _load_data(
         if task == 3:
             data["_cems_date"] = data[date_key].dt.normalize()
             date_key = "_cems_date"
-        cems = pd.read_parquet(CEMS_FEATURES, columns=["date", "cod_concelho", *CEMS_LAG1])
+        selected_cems_features = [feature for feature in features if feature in CEMS_FEATURE_COLUMNS]
+        cems = pd.read_parquet(
+            CEMS_FEATURES,
+            columns=["date", "cod_concelho", *selected_cems_features],
+        )
         cems["date"] = pd.to_datetime(cems["date"])
         if task == 1 or task == 2:
             data = data.merge(
@@ -275,13 +282,19 @@ def _splits(
     return folds
 
 
-def _pipeline(model: str, seed: int, class_weight: str | None = None, leaves: int = 31):
+def _pipeline(
+    model: str,
+    seed: int,
+    class_weight: str | None = None,
+    leaves: int = 31,
+    max_iter: int = 300,
+):
     if model == "logistic":
         return make_pipeline(
             SimpleImputer(strategy="median", add_indicator=True),
             StandardScaler(),
             LogisticRegression(
-                C=1.0, class_weight=class_weight, max_iter=300, random_state=seed,
+                C=1.0, class_weight=class_weight, max_iter=max_iter, random_state=seed,
                 solver="lbfgs",
             ),
         )
@@ -303,20 +316,30 @@ def _pipeline(model: str, seed: int, class_weight: str | None = None, leaves: in
 
 
 def _candidates(
-    model: str, seed: int, imbalance_strategy: str = "default"
+    model: str,
+    seed: int,
+    imbalance_strategy: str = "default",
+    logistic_max_iter: int = 300,
 ) -> list[tuple[object, dict]]:
     if model == "logistic":
         if imbalance_strategy != "default":
             weight = "balanced" if imbalance_strategy == "class-weight" else None
+            parameters = {"class_weight": weight, "C": 1.0}
+            if logistic_max_iter != 300:
+                parameters["max_iter"] = logistic_max_iter
             return [
-                (_pipeline(model, seed, weight), {
-                    "class_weight": weight, "C": 1.0,
-                })
+                (_pipeline(model, seed, weight, max_iter=logistic_max_iter), parameters)
             ]
-        return [
-            (_pipeline(model, seed, weight), {"class_weight": weight, "C": 1.0})
-            for weight in (None, "balanced")
-        ]
+        candidates = []
+        for weight in (None, "balanced"):
+            parameters = {"class_weight": weight, "C": 1.0}
+            if logistic_max_iter != 300:
+                parameters["max_iter"] = logistic_max_iter
+            candidates.append((
+                _pipeline(model, seed, weight, max_iter=logistic_max_iter),
+                parameters,
+            ))
+        return candidates
     if model == "histgb":
         if imbalance_strategy != "default":
             weight = "balanced" if imbalance_strategy == "class-weight" else None
@@ -418,7 +441,11 @@ def _run_fold(
         best = (None, {"rule": "feat_n_incendios_7d"}, validation_scores)
     else:
         best_ap = -np.inf
-        for estimator, parameters in _candidates(model, seed, imbalance_strategy):
+        has_cems = any(feature.startswith("feat_cems_") for feature in features)
+        logistic_max_iter = 1000 if model == "logistic" and has_cems else 300
+        for estimator, parameters in _candidates(
+            model, seed, imbalance_strategy, logistic_max_iter
+        ):
             estimator.fit(x_train, y_train)
             candidate_scores = _scores(estimator, x_validation)
             score = average_precision_score(y_validation, candidate_scores)
@@ -564,7 +591,11 @@ def main() -> None:
                 )
                 record = {
                     "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
-                    "dataset_version": "ICNF-SGIF-2001-2025; CAOP2025 when required",
+                    "dataset_version": (
+                        "ICNF-SGIF-2001-2025; CEMS-ERA5-2000-2025; CAOP2025"
+                        if any(feature in CEMS_FEATURE_COLUMNS for feature in features)
+                        else "ICNF-SGIF-2001-2025; CAOP2025 when required"
+                    ),
                     "python_version": platform.python_version(),
                     "scikit_learn_version": sklearn.__version__,
                     "task": args.task,

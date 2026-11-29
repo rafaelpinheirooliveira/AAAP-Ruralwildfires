@@ -5,7 +5,7 @@ Saída   : data/raw/cems/cems_fire_<ano>.nc   (um ficheiro por ano; fora do Git)
 
 Uso:
     python src/download_cems.py --test       # só agosto de 2017 (pedido de teste)
-    python src/download_cems.py              # todos os anos do período de estudo
+    python src/download_cems.py              # aquecimento 2000 + período de estudo
     python src/download_cems.py --year 2003  # só um ano
     python src/download_cems.py --dry-run    # mostra os pedidos sem descarregar
 
@@ -137,14 +137,19 @@ def main() -> None:
         cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
         y0, y1 = cfg["study_period"]["start"].year, cfg["study_period"]["end"].year
         if a.year is not None:
-            if not y0 <= a.year <= y1:
-                p.error(f"--year tem de estar entre {y0} e {y1}")
+            if not y0 - 1 <= a.year <= y1:
+                p.error(f"--year tem de estar entre {y0 - 1} e {y1}")
             years = [a.year]
         else:
-            years = range(y0, y1 + 1)
+            years = range(y0 - 1, y1 + 1)
         jobs = [(OUT_DIR / f"cems_fire_{year}.nc", build_request(year)) for year in years]
 
-    todo = [(t, r) for t, r in jobs if not t.exists()]
+    todo = [
+        (target, request)
+        for target, request in jobs
+        if not target.exists()
+        and not (OUT_DIR / f"CEMS_{request['year'][0]}.nc").exists()
+    ]
     print(f"{len(jobs)} pedidos, {len(jobs) - len(todo)} já descarregados, {len(todo)} por fazer.")
     if not todo:
         print("Nada por descarregar.")

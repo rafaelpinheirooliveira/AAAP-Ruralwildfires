@@ -187,6 +187,22 @@ def aggregate_file(
         times_utc = pd.to_datetime(time_strings, utc=True)
         valid_time_utc = times_utc.tz_localize(None).to_numpy()
         dates = times_utc.tz_localize(None).normalize().to_numpy()
+        observed_dates = pd.DatetimeIndex(dates)
+        year_suffix = source.stem.rsplit("_", 1)[-1]
+        if year_suffix.isdigit():
+            year = int(year_suffix)
+            expected_dates = pd.date_range(
+                f"{year}-01-01", f"{year}-12-31", freq="D"
+            )
+        else:
+            expected_dates = pd.date_range(
+                observed_dates[0], observed_dates[-1], freq="D"
+            )
+        if not observed_dates.equals(expected_dates):
+            raise ValueError(
+                f"{source.name}: esperava um instante diário para cada dia de {year}; "
+                f"recebi {len(observed_dates)} instantes."
+            )
 
         latitude_name = "latitude" if "latitude" in dataset.variables else "lat"
         longitude_name = "longitude" if "longitude" in dataset.variables else "lon"
@@ -242,6 +258,9 @@ def aggregate_file(
         "municipalities": output["cod_concelho"].nunique(),
         "valid_time_utc_start": str(output["valid_time_utc"].min()),
         "valid_time_utc_end": str(output["valid_time_utc"].max()),
+        "valid_time_utc_hours": sorted(
+            pd.to_datetime(output["valid_time_utc"], utc=True).dt.hour.unique().tolist()
+        ),
         "missing_values_by_feature": missing_by_variable,
         "global_attributes": global_attributes,
     }
@@ -249,6 +268,17 @@ def aggregate_file(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return {"source": source.name, "output": target.name, "status": "agregado", **report}
+
+
+def _yearly_source(year: int) -> Path:
+    candidates = (
+        CEMS_DIR / f"CEMS_{year}.nc",
+        CEMS_DIR / f"cems_fire_{year}.nc",
+    )
+    existing = [path for path in candidates if path.is_file()]
+    if len(existing) > 1:
+        raise ValueError(f"Mais de um ficheiro CEMS encontrado para {year}: {existing}")
+    return existing[0] if existing else candidates[0]
 
 
 def main() -> None:
@@ -264,7 +294,7 @@ def main() -> None:
         config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
         start = config["study_period"]["start"].year
         end = config["study_period"]["end"].year
-        inputs = [CEMS_DIR / f"cems_fire_{year}.nc" for year in range(start, end + 1)]
+        inputs = [_yearly_source(year) for year in range(start - 1, end + 1)]
         missing = [path.name for path in inputs if not path.is_file()]
         if missing and not args.dry_run:
             raise SystemExit(f"Faltam ficheiros CEMS anuais: {', '.join(missing)}")
@@ -277,7 +307,11 @@ def main() -> None:
         raise SystemExit(f"Ficheiros CEMS não encontrados: {', '.join(missing)}")
 
     outputs = [
-        OUT_DIR / f"{source.stem}_municipalities.parquet"
+        OUT_DIR / (
+            f"{source.stem}_municipalities.parquet"
+            if args.test
+            else f"cems_fire_{source.stem.rsplit('_', 1)[-1]}_municipalities.parquet"
+        )
         for source in inputs
     ]
     for source, output in zip(inputs, outputs):

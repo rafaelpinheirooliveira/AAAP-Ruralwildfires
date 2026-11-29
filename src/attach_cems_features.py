@@ -27,7 +27,7 @@ CEMS_VARIABLES = [
 FEATURES_CEMS_LAGGED = [
     f"{feature}_{suffix}"
     for feature in CEMS_VARIABLES
-    for suffix in ("lag1", "mean_3d", "max_3d", "mean_7d", "max_7d")
+    for suffix in ("lag1", "lag2", "mean_3d", "max_3d", "mean_7d", "max_7d")
 ]
 KEYS = ["date", "cod_concelho"]
 
@@ -72,15 +72,18 @@ def _validate_daily_coverage(data: pd.DataFrame) -> None:
 
 
 def build_features(data: pd.DataFrame) -> pd.DataFrame:
-    """Map each target day to CEMS from d-1 and prior complete rolling windows."""
+    """Map each target day to CEMS lags d-1/d-2 and prior 3-/7-day windows."""
     _validate_daily_coverage(data)
     result = data[KEYS].copy()
     grouped = data.groupby("cod_concelho", sort=False)
     result["cems_source_date_lag1"] = grouped["date"].shift(1)
+    result["cems_source_date_lag2"] = grouped["date"].shift(2)
     result["cems_source_valid_time_utc_lag1"] = grouped["valid_time_utc"].shift(1)
+    result["cems_source_valid_time_utc_lag2"] = grouped["valid_time_utc"].shift(2)
 
     for feature in CEMS_VARIABLES:
         result[f"{feature}_lag1"] = grouped[feature].shift(1).to_numpy()
+        result[f"{feature}_lag2"] = grouped[feature].shift(2).to_numpy()
         for window in (3, 7):
             prior = grouped[feature].transform(
                 lambda values: values.shift(1).rolling(window, min_periods=window).mean()
@@ -97,6 +100,11 @@ def build_features(data: pd.DataFrame) -> pd.DataFrame:
         expected_source_date.loc[valid_source]
     ).all():
         raise ValueError("O valor CEMS associado a d não corresponde ao dia anterior d−1.")
+    valid_source_lag2 = result["cems_source_date_lag2"].notna()
+    if not result.loc[valid_source_lag2, "cems_source_date_lag2"].eq(
+        (result["date"] - pd.Timedelta(days=2)).loc[valid_source_lag2]
+    ).all():
+        raise ValueError("O valor CEMS associado a d não corresponde a d−2.")
     if not set(FEATURES_CEMS_LAGGED) <= set(result.columns):
         raise AssertionError("Nem todas as features CEMS esperadas foram construídas.")
     return result
@@ -106,7 +114,7 @@ def _input_paths(test: bool) -> list[Path]:
     if test:
         return [CEMS_DIR / "cems_fire_2017-08_test_municipalities.parquet"]
     config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
-    start = config["study_period"]["start"].year
+    start = config["study_period"]["start"].year - 1
     end = config["study_period"]["end"].year
     return [
         CEMS_DIR / f"cems_fire_{year}_municipalities.parquet"
@@ -140,7 +148,28 @@ def main() -> None:
     if args.dry_run:
         return
 
-    features = build_features(_read_aggregates(paths))
+    data = _read_aggregates(paths)
+    if not args.test:
+        config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+        start = pd.Timestamp(config["study_period"]["start"])
+        end = pd.Timestamp(config["study_period"]["end"])
+        expected_start = pd.Timestamp(year=start.year - 1, month=1, day=1)
+        if data["date"].min() != expected_start.normalize():
+            raise ValueError(
+                f"Para calcular as janelas de {start.date()}, a série CEMS deve "
+                f"começar em {expected_start.date()}."
+            )
+        if data["date"].max() != end.normalize():
+            raise ValueError(
+                f"A série CEMS deve terminar em {end.date()}, "
+                f"mas termina em {data['date'].max().date()}."
+            )
+
+    features = build_features(data)
+    if not args.test:
+        features = features.loc[
+            features["date"].between(start.normalize(), end.normalize())
+        ].reset_index(drop=True)
     target.parent.mkdir(parents=True, exist_ok=True)
     features.to_parquet(target, index=False)
     report = {

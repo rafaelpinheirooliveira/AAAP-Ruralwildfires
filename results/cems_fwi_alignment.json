@@ -1,0 +1,61 @@
+{
+  "study_period": [
+    "2001-01-01",
+    "2025-12-31"
+  ],
+  "comparison": "ICNF FWI at each occurrence vs area-weighted municipal CEMS FWI; offset is CEMS date minus occurrence date",
+  "interpretation_limit": "Date alignment/correlation cannot establish the physical reference hour or operational publication latency of a historical reanalysis.",
+  "offset_results": {
+    "-1": {
+      "cems_date_offset_days_from_occurrence": -1,
+      "occurrence_level": {
+        "n_pairs": 496877,
+        "pearson": 0.8846196001813599,
+        "spearman": 0.9019273500294566,
+        "date_start": "2001-01-05",
+        "date_end": "2025-12-31"
+      },
+      "municipality_day_mean": {
+        "n_pairs": 281232,
+        "pearson": 0.8968912367877374,
+        "spearman": 0.9160121096711348,
+        "date_start": "2001-01-05",
+        "date_end": "2025-12-31"
+      }
+    },
+    "0": {
+      "cems_date_offset_days_from_occurrence": 0,
+      "occurrence_level": {
+        "n_pairs": 496877,
+        "pearson": 0.9282606057263737,
+        "spearman": 0.9391567207587452,
+        "date_start": "2001-01-05",
+        "date_end": "2025-12-31"
+      },
+      "municipality_day_mean": {
+        "n_pairs": 281232,
+        "pearson": 0.9402109706833969,
+        "spearman": 0.9517645884776303,
+        "date_start": "2001-01-05",
+        "date_end": "2025-12-31"
+      }
+    },
+    "1": {
+      "cems_date_offset_days_from_occurrence": 1,
+      "occurrence_level": {
+        "n_pairs": 496875,
+        "pearson": 0.8154281406227483,
+        "spearman": 0.8330496858601275,
+        "date_start": "2001-01-05",
+        "date_end": "2025-12-30"
+      },
+      "municipality_day_mean": {
+        "n_pairs": 281230,
+        "pearson": 0.8370047205628339,
+        "spearman": 0.8525760438218004,
+        "date_start": "2001-01-05",
+        "date_end": "2025-12-30"
+      }
+    }
+  }
+}

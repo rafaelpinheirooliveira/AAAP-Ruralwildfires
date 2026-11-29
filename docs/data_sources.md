@@ -3,18 +3,17 @@
 Cada fonte é documentada com: instituição, descrição, cobertura temporal e
 espacial, resolução, método de aquisição e limitações.
 
-Estado: **ICNF e CAOP verificados; o teste CEMS foi descarregado, inspecionado
-e agregado à CAOP. Os ficheiros anuais locais cobrem 2001 e 2002. Os pedidos
-de 2003–2021 ficaram em `accepted` após duas tentativas por ano; 2022–2025 ainda
-não foram testados. Uma comparação com o FWI do ICNF apoia a correspondência
-da data diária, mas não confirma a hora física exata nem a disponibilidade
-operacional.**
+Estado: **ICNF, CAOP e os ficheiros CEMS anuais 2000–2025 verificados. Os 26
+anos foram agregados aos 278 concelhos e as features diárias foram construídas
+para 2001–2025. A validação com o FWI do ICNF favorece o alinhamento na mesma
+data; a hora física exata e a disponibilidade operacional continuam por
+confirmar.**
 
 | # | Fonte | Estado |
 |---|---|---|
 | 1 | Registos de incêndios rurais SGIF (ICNF) | Documentada |
 | 2 | Limites administrativos (CAOP, DGT) | Documentada e obtida; ficheiros fora do Git |
-| 3 | Índices de perigo de incêndio diários (CEMS, Copernicus) | Teste executado e agregado; data diária avaliada; hora/disponibilidade exatas pendentes |
+| 3 | Índices de perigo de incêndio diários (CEMS, Copernicus) | Anuais 2000–2025 agregados; alinhamento diário avaliado; hora/disponibilidade exatas pendentes |
 
 ---
 
@@ -267,31 +266,45 @@ da grelha foi praticamente 100% em todos os municípios. Os valores ausentes
 nas células do NetCDF não foram tratados como zero: a média é normalizada pela
 área das células com valor disponível.
 
-**Estado dos ficheiros anuais locais (19 de novembro de 2026):** existem
-`cems_fire_2001.nc` e `cems_fire_2002.nc`. Não existem ficheiros anuais de
-2003–2021; cada ano foi tentado duas vezes e os pedidos permaneceram em
-`accepted` após 30 segundos. O pedido de cancelamento foi enviado, mas não
-houve confirmação independente do cancelamento. `cems_fire_2017-08_test.nc`
-é apenas o teste mensal, não substitui o anual. Os anos 2022–2025 ainda não
-foram testados.
+**Ficheiros anuais locais:** `data/raw/cems/CEMS_2000.nc` a
+`CEMS_2025.nc` (26 ficheiros). Todos contêm 365 ou 366 instantes diários,
+conforme o ano, de 1 de janeiro a 31 de dezembro, às 00:00 UTC. As sete
+variáveis esperadas (`fbupinx`, `drtcode`, `dufmcode`, `ffmcode`, `fdsrte`,
+`fwinx`, `infsinx`) estão presentes com dimensões
+`(valid_time, latitude, longitude)`; cada grelha tem 25 latitudes e 19
+longitudes. O ano 2000 é usado para aquecer as janelas de 3 e 7 dias antes do
+início do período de estudo.
 
-Como verificação empírica da data, comparou-se o FWI CEMS municipal com
-`pend_fwi` do ICNF em 2 407 pares concelho-dia com ocorrências em agosto de
-2017. A correlação de Spearman foi 0,911 para a mesma data, 0,821 usando o dia
-anterior e 0,704 usando dois dias antes (Pearson: 0,912, 0,807 e 0,689,
-respetivamente). Isto apoia a correspondência do rótulo diário, mas não é uma
-prova independente da hora do índice: ambas as fontes podem representar
-condições meteorológicas semelhantes. Por prudência, as experiências usarão
-apenas valores CEMS até d−1 e serão identificadas como retrospetivas; não se
+`src/integrate_cems.py` agregou os 26 ficheiros: 278 concelhos × cada dia,
+cobertura espacial mínima e máxima praticamente 100% e sem valores em falta
+nas sete variáveis municipais. Os agregados e relatórios estão em
+`data/processed/cems_by_municipality/` (fora do Git). `src/attach_cems_features.py`
+gerou 2 538 418 linhas para 2001–2025 e 42 features: sete índices × valores de
+d−1 e d−2, média/máximo de 3 dias e média/máximo de 7 dias. Não ficaram valores
+em falta nessas features. O sidecar `data/processed/cems_features.parquet` é
+unido durante a carga para modelação; os datasets base de ocorrências e
+concelho-dia não são alterados.
+
+Como verificação empírica de alinhamento, `src/validate_cems_fwi.py` comparou
+o FWI CEMS municipal com `pend_fwi` do ICNF nas ocorrências de 2001–2025.
+Spearman foi 0,939 para a mesma data, 0,902 quando o CEMS é do dia anterior e
+0,833 quando é do dia seguinte (496 877 pares por ocorrência). Agregando o
+FWI do ICNF por concelho-dia, os valores foram 0,952, 0,916 e 0,853 (281 232
+pares). A mesma data apresenta a associação mais alta. O resultado sustenta a
+correspondência da data de calendário, mas não é uma prova independente da
+hora do índice: ambas as fontes podem representar condições meteorológicas
+semelhantes. O relatório completo está em `results/cems_fwi_alignment.json`.
+As experiências usam apenas valores CEMS até d−1 e são retrospetivas; não se
 afirma que a reanálise estivesse operacionalmente disponível às 23:59 de d−1.
 
 As credenciais são um token pessoal guardado em `~/.cdsapirc`, fora do
 repositório. É necessário aceitar os termos de uso no portal antes do primeiro
-descarregamento. O script suporta `--test` (agosto de 2017), `--dry-run` e
-`--year`; por defeito, faz duas tentativas por ano e espera 30 segundos por
-pedido antes de pedir o cancelamento e avançar. Descarrega um ficheiro por ano
-de 2001 a 2025. Após a descarga completa, `python src/integrate_cems.py`
-agrega os ficheiros anuais; `--test` processa apenas o mês de teste.
+descarregamento. O script de aquisição suporta `--test` (agosto de 2017),
+`--dry-run` e `--year`; por defeito, pede o ano de aquecimento 2000 e os anos
+do período de estudo 2001–2025. Reconhece os ficheiros anuais `CEMS_YYYY.nc`
+já existentes para não os voltar a descarregar. Para reproduzir a agregação e
+as features, executar `python src/integrate_cems.py` e
+`python src/attach_cems_features.py`.
 
 **Aviso do portal consultado em 19 de novembro de 2026:** as atualizações do
 dataset foram suspensas a partir de 16 de novembro de 2026, até nova ordem, por
