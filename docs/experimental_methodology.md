@@ -68,8 +68,8 @@ folds ficam com poucos positivos e os resultados serão ruidosos.
 
 **Limitação a discutir:** distritos vizinhos em folds diferentes têm regimes de
 fogo semelhantes (por exemplo, Aveiro e Coimbra), por isso o teste espacial
-continua a ser parcialmente otimista. Análise de sensibilidade prevista:
-agrupar por macro-regiões (agrupando distritos contíguos) em vez de distritos.
+continua a ser parcialmente otimista. Uma extensão por macro-regiões pode ser
+avaliada, mas não substitui a divisão principal por distrito.
 
 ## 3. Seleção de modelos e hiperparâmetros
 
@@ -343,12 +343,13 @@ variação entre dobras ou macro-regiões; reportam a incerteza amostral de cada
 dobra individual e devem ser interpretados juntamente com o intervalo entre
 resultados espaciais.
 
-## 9. Por decidir ou confirmar
+## 9. Extensões não necessárias à avaliação principal
 
-- Os cortes temporais estão implementados para a execução inicial; a análise
-  de sensibilidade a outros cortes permanece por fazer.
-- Os folds distritais estão implementados; a análise de sensibilidade por
-  macro-regiões permanece por fazer.
+- Os cortes temporais estão implementados para a execução inicial; sensibilidade
+  a outros cortes não é necessária para responder ao desenho experimental
+  principal.
+- Os folds distritais estão implementados; uma sensibilidade por macro-regiões
+  é uma extensão opcional e não substitui os resultados por distrito.
 - O critério inicial do limiar é F1; a alternativa de fixar um *recall* mínimo
   não está implementada.
 - A hora física e a latência de disponibilização do CEMS continuam por

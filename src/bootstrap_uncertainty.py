@@ -108,7 +108,12 @@ def _selected_estimator(record: dict):
     model = record["model"]
     seed = int(record["seed"])
     if model == "logistic":
-        return _pipeline(model, seed, parameters["class_weight"])
+        return _pipeline(
+            model,
+            seed,
+            parameters["class_weight"],
+            max_iter=int(parameters.get("max_iter", 300)),
+        )
     if model == "histgb":
         return _pipeline(
             model,

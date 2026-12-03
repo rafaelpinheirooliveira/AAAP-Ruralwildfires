@@ -33,8 +33,10 @@ A área ardida final só é usada para construir o alvo, nunca como feature.
 ## Estado atual
 
 **Estado técnico:** construção dos dados e experiências principais concluídas.
-**Entrega final:** faltam o relatório científico e a preparação da apresentação
-e defesa; a revisão de literatura continua parcial.
+**Entrega final:** está preparado o
+[relatório científico](docs/relatorio_cientifico.md) e concluída a revisão
+bibliográfica indicada no projeto. Falta apenas preparar a apresentação e a
+defesa.
 
 - [x] Dados de ocorrências do ICNF/SGIF 2001–2025 obtidos e auditados
 - [x] Limpeza dos registos (`src/clean_sgif.py`)
@@ -43,7 +45,7 @@ e defesa; a revisão de literatura continua parcial.
 - [x] EDA da área ardida e escolha de `Amin` (`src/eda_burned_area.py`)
 - [x] Definição das tarefas e dos alvos (`docs/tasks_and_targets.md`)
 - [x] Inventário de features com hora de disponibilidade e riscos de leakage (`docs/feature_inventory.md`)
-- [x] Metodologia experimental preliminar (`docs/experimental_methodology.md`)
+- [x] Metodologia experimental (`docs/experimental_methodology.md`)
 - [x] Documentação das fontes: ICNF, CAOP e CEMS anual 2000–2025
 - [x] Agregação espacial dos 26 anos CEMS e construção das features até d−1
 - [x] Comparação do FWI CEMS com o ICNF nas ocorrências de 2001–2025
@@ -57,8 +59,9 @@ e defesa; a revisão de literatura continua parcial.
 - [x] E3 — ablação meteorológica CEMS (Amin=10 ha), protocolos temporal e
       espacial, três tarefas e dois modelos
 - [x] Saito e Rehmsmeier (2015): texto integral lido e justificação da PR-AUC revista
-- [ ] Revisão de literatura: confirmar Vitolo e Jain no texto integral e completar a pesquisa bibliográfica
-- [ ] Relatório científico final e apresentação/defesa
+- [x] Relatório científico final (`docs/relatorio_cientifico.md`)
+- [x] Revisão bibliográfica dos artigos prioritários concluída
+- [ ] Preparação da apresentação e defesa
 
 **CEMS:** a série anual foi obtida e integrada, e a ablação retrospetiva com
 meteorologia foi concluída. A comparação com o ICNF favorece o alinhamento pela
@@ -111,7 +114,8 @@ Descrição das colunas e auditoria da disponibilidade temporal das features:
 | `tasks_and_targets.md` | Tarefas 1 a 3, alvos e prevalências |
 | `feature_inventory.md` | Features, hora de disponibilidade e riscos de leakage |
 | `experimental_methodology.md` | Protocolos de avaliação, modelos, métricas e experiências |
-| `literature_review.md` | Revisão de literatura e contextualização; leituras ainda parciais |
+| `literature_review.md` | Revisão de literatura e contextualização dos artigos prioritários |
+| `relatorio_cientifico.md` | Relatório científico |
 | `icnf_fire_desc_pt.md` | Dicionário de dados (fornecido pelo professor) |
 | `auditoria_disponibilidade_features_sgif_pt.md` | Auditoria da disponibilidade (fornecida pelo professor) |
 
@@ -313,18 +317,20 @@ que `Amin` aumenta, os positivos tornam-se mais raros e a AP tende a diminuir:
 | Tarefa | Protocolo | Amin 5 ha | Amin 10 ha | Amin 50 ha | Amin 100 ha |
 |---|---|---:|---:|---:|---:|
 | 2 — incêndio significativo | Temporal | 0,0802 | 0,0701 | 0,0242 | 0,0141 |
-| 2 — incêndio significativo | Aleatório | 0,1343 | 0,0921 | 0,0429 | 0,0270 |
+| 2 — incêndio significativo | Aleatório | 0,1343 | 0,0920 | 0,0429 | 0,0270 |
 | 2 — incêndio significativo | Espacial | 0,1240 | 0,0832 | 0,0392 | 0,0242 |
 | 2 — incêndio significativo | Espaciotemporal | 0,0739 | 0,0660 | 0,0300 | 0,0168 |
 | 3 — dimensão no alerta | Temporal | 0,1714 | 0,1159 | 0,0417 | 0,0290 |
 | 3 — dimensão no alerta | Aleatório | 0,1550 | 0,1072 | 0,0497 | 0,0367 |
-| 3 — dimensão no alerta | Espacial | 0,1112 | 0,0735 | 0,0338 | 0,0259 |
-| 3 — dimensão no alerta | Espaciotemporal | 0,1301 | 0,0865 | 0,0354 | 0,0238 |
+| 3 — dimensão no alerta | Espacial | 0,1112 | 0,0727 | 0,0338 | 0,0259 |
+| 3 — dimensão no alerta | Espaciotemporal | 0,1301 | 0,0851 | 0,0354 | 0,0238 |
 
-A tabela usa a AP média do HistGradientBoosting. As prevalências de teste por
-`Amin` estão reportadas por dobra no JSONL. Os resultados mostram que a
-dificuldade aumenta com a raridade da classe, não que os limiares elevados sejam
-irrepreensivelmente inferiores em separação relativa (a ROC-AUC pode subir).
+A tabela usa a AP média do HistGradientBoosting, seed 42, na amostra principal
+sem excluir os registos assinalados como possíveis duplicados. As prevalências
+de teste por `Amin` estão reportadas por dobra no JSONL. Os resultados mostram
+que a dificuldade aumenta com a raridade da classe, não que os limiares
+elevados sejam necessariamente inferiores em separação relativa (a ROC-AUC
+pode subir).
 
 ### E5 — estratégias de desbalanceamento
 
@@ -492,8 +498,8 @@ Limitações que os resultados e a documentação sustentam:
   repartir ou distorcer a importância.
 - **Literatura:** a leitura integral de Saito e Rehmsmeier sustenta a escolha
   da AP para classes raras, mas o artigo estuda bioinformática, não incêndios.
-  A revisão não é exaustiva e as leituras de Vitolo e Jain ainda precisam de
-  confirmação no texto integral.
+  Vitolo e Jain foram também confirmados nos textos integrais. A revisão é
+  focada nos artigos prioritários, não uma revisão sistemática exaustiva.
 
 ## Reprodutibilidade
 

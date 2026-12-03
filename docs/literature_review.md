@@ -156,10 +156,13 @@ O FWI e os restantes índices representam condições meteorológicas que afetam
 a humidade dos combustíveis e o comportamento potencial do fogo, condicionadas
 a que ocorra uma ignição; não estimam a probabilidade de ignição. Como o FWI
 não é diretamente observável, Vitolo et al. comparam reanálises e discutem
-incerteza de modelo, em vez de o tratar como uma verdade observada. Para este
-projeto, a sua associação com ocorrências do ICNF é uma verificação de
-coerência/alinhamento, não uma validação independente do FWI nem prova de
-disponibilidade operacional naquele instante.
+incerteza de modelo, em vez de o tratar como uma verdade observada. Os autores
+advertem também que a reanálise é homogénea no espaço e no tempo, mas não
+dispensa observações locais de fogo e não elimina erros no processo de
+reanálise. Para este projeto, a associação dos índices municipais com
+ocorrências do ICNF é uma verificação de coerência/alinhamento, não uma
+validação independente do FWI nem prova de disponibilidade operacional
+naquele instante.
 
 ### Panorama da área e da previsão de dimensão
 

@@ -42,14 +42,14 @@ extingue. Um incêndio que começou às 22:00 de d−1 e ainda arde às 23:59 n�
 extinção** e a contagem usa a data de alerta (o alerta já é conhecido). As 662
 ocorrências sem `DataHora_Extincao` contam para a contagem, mas não para a área.
 
-### Features planeadas
+### Features integradas ou condicionais
 
 | Feature | Fonte | Disponível em | Estado |
 |---|---|---|---|
 | Índices de perigo (`FWI`, `FFMC`, `DMC`, `DC`, `ISI`, `BUI`, `DSR`) dos dias d−1 e d−2 | CEMS (ERA5) | A comparação 2001–2025 com o ICNF favorece a mesma data (Spearman 0,939), mas não confirma a hora física nem a disponibilidade em tempo real | Integrados; ablação retrospetiva temporal/espacial em execução, sem alegação operacional |
 | Agregados desses índices (máximo e média em 3 e 7 dias) | CEMS | Calculados apenas com dias anteriores; sujeitos à mesma incerteza de disponibilidade | Construídos; incluídos na ablação retrospetiva |
 | Índices do **dia d** | CEMS | **Não** para previsão às 23:59 de d−1: a reanálise não é uma previsão disponível antecipadamente | Excluída do conjunto principal; só como experiência "previsão perfeita" (limite superior) |
-| Características estáticas do concelho (área, ocupação do solo) | CAOP e outras | Estáticas, mas a validade temporal tem de ser justificada | Planeada, opcional |
+| Características estáticas do concelho (área, ocupação do solo) | CAOP e outras | Estáticas, mas a validade temporal tem de ser justificada | Opcional; não integra o conjunto principal |
 
 ### Excluídas
 
@@ -131,9 +131,13 @@ Assim, CEMS não entra no conjunto principal: pode ser avaliado numa ablação
 retrospetiva usando **sempre os valores até d−1**, sem os apresentar como dados
 operacionalmente disponíveis no instante da previsão.
 
-## Por fechar
+## Limitações documentadas
 
-- Confirmação documental da hora física representada por `valid_time` e da latência de disponibilização do produto CEMS.
-- Hora de cálculo do FWI do ficheiro do ICNF.
-- Integração da CAOP e de variáveis estáticas.
-- Lista final de ablações (ver metodologia experimental).
+- A hora física representada por `valid_time` e a latência de disponibilização
+  do produto CEMS não foram confirmadas; por isso a ablação é retrospetiva.
+- A hora de cálculo do FWI do ficheiro do ICNF não foi confirmada e essa fonte
+  não entra no conjunto principal.
+- A integração da CAOP e das variáveis estáticas está disponível para
+  características territoriais, mas não é usada no conjunto principal.
+- As ablações meteorológicas estão fechadas para temporal e espacial com
+  `Amin = 10 ha`; macro-regiões e outros cortes são extensões opcionais.

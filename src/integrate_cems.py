@@ -19,7 +19,6 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 import yaml
-from netCDF4 import Dataset, num2date
 from pyproj import Transformer
 from shapely import STRtree, from_wkb, transform as transform_geometry
 from shapely.geometry import box
@@ -170,6 +169,8 @@ def aggregate_file(
 ) -> dict:
     if target.exists() and not force:
         return {"source": source.name, "output": target.name, "status": "já existe"}
+
+    from netCDF4 import Dataset, num2date
 
     with Dataset(_native_path(source)) as dataset:
         time_name = next((name for name in ("valid_time", "time") if name in dataset.variables), None)

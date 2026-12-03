@@ -39,7 +39,6 @@ from sklearn.preprocessing import StandardScaler
 
 from attach_cems_features import FEATURES_CEMS_LAGGED
 from build_territory_day_dataset import FEATURES_AT_2359
-from integrate_cems import load_municipalities
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs/config.yaml"
@@ -92,6 +91,10 @@ def _features(task: int, feature_set: str) -> list[str]:
 
 
 def _municipality_centroids() -> pd.DataFrame:
+    # Carregar a integração apenas quando uma feature territorial pedir a CAOP.
+    # Assim a modelação sem CEMS não depende de abrir o módulo NetCDF.
+    from integrate_cems import load_municipalities
+
     codes, geometries = load_municipalities()
     to_wgs84 = Transformer.from_crs("EPSG:3763", "EPSG:4326", always_xy=True)
     rows = []
