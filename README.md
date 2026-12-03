@@ -116,6 +116,7 @@ Descrição das colunas e auditoria da disponibilidade temporal das features:
 | `experimental_methodology.md` | Protocolos de avaliação, modelos, métricas e experiências |
 | `literature_review.md` | Revisão de literatura e contextualização dos artigos prioritários |
 | `relatorio_cientifico.md` | Relatório científico |
+| `apresentacao_defesa/` | Estrutura dos slides, guião e perguntas de defesa |
 | `icnf_fire_desc_pt.md` | Dicionário de dados (fornecido pelo professor) |
 | `auditoria_disponibilidade_features_sgif_pt.md` | Auditoria da disponibilidade (fornecida pelo professor) |
 
